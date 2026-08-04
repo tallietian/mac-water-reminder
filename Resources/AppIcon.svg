@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#363f42"/>
+      <stop offset="1" stop-color="#171c1e"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8e1e2" stop-opacity=".32"/>
+      <stop offset=".45" stop-color="#688184" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#d7eeee" stop-opacity=".27"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#68e0e7" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#2495a2" stop-opacity=".92"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#000" flood-opacity=".38"/>
+    </filter>
+    <clipPath id="bodyClip">
+      <rect x="273" y="292" width="478" height="532" rx="124"/>
+    </clipPath>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="226" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <path d="M355 255v-34c0-89 70-154 157-154s157 65 157 154v34"
+          fill="none" stroke="#14191b" stroke-width="44" stroke-linecap="round"/>
+    <rect x="241" y="224" width="542" height="137" rx="52" fill="#151a1c"/>
+    <rect x="422" y="245" width="180" height="72" rx="26" fill="#f3f0e8"/>
+    <rect x="447" y="156" width="130" height="94" rx="31" fill="#4b5659" stroke="#d9e7e6" stroke-opacity=".28" stroke-width="8"/>
+    <rect x="265" y="282" width="494" height="550" rx="132" fill="#253033" stroke="#e7f3f1" stroke-opacity=".50" stroke-width="15"/>
+    <g clip-path="url(#bodyClip)">
+      <rect x="273" y="526" width="478" height="298" fill="url(#water)"/>
+      <rect x="273" y="512" width="478" height="20" rx="10" fill="#a3f5f4" fill-opacity=".88"/>
+      <rect x="273" y="292" width="478" height="532" fill="url(#glass)"/>
+      <path d="M335 340c-18 123-18 323 4 412" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="22" stroke-linecap="round"/>
+    </g>
+    <path d="M635 421h76" stroke="#f3f0e8" stroke-width="13" stroke-linecap="round"/>
+    <text x="502" y="437" fill="#f3f0e8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="54" font-weight="700" text-anchor="middle">850</text>
+    <path d="M650 561h61M650 650h61M650 740h61" stroke="#f3f0e8" stroke-opacity=".72" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>
