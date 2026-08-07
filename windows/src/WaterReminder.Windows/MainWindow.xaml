@@ -1,0 +1,462 @@
+<Window x:Class="WaterReminder.WindowsApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:WaterReminder.WindowsApp.Controls"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="喝水提醒"
+        Width="520"
+        Height="700"
+        MinWidth="500"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="#FF071A2C"
+        Foreground="{StaticResource WarmWhiteBrush}"
+        FontFamily="Segoe UI, Microsoft YaHei UI"
+        Icon="Assets/WaterReminder.ico"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="36"
+                        ResizeBorderThickness="6"
+                        GlassFrameThickness="0"
+                        CornerRadius="0"
+                        UseAeroCaptionButtons="False" />
+  </shell:WindowChrome.WindowChrome>
+
+  <Grid ClipToBounds="True">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="36" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Grid.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF0A4A78" Offset="0" />
+        <GradientStop Color="#FF102F51" Offset="0.46" />
+        <GradientStop Color="#FF172339" Offset="0.76" />
+        <GradientStop Color="#FF1E171E" Offset="1" />
+      </LinearGradientBrush>
+    </Grid.Background>
+
+    <Ellipse Grid.RowSpan="2"
+             Width="440"
+             Height="440"
+             Margin="-210,-220,0,0"
+             HorizontalAlignment="Left"
+             VerticalAlignment="Top"
+             IsHitTestVisible="False">
+      <Ellipse.Fill>
+        <RadialGradientBrush>
+          <GradientStop Color="#8848B6F0" Offset="0" />
+          <GradientStop Color="#0048B6F0" Offset="1" />
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+    <Ellipse Grid.RowSpan="2"
+             Width="360"
+             Height="360"
+             Margin="0,0,-190,-205"
+             HorizontalAlignment="Right"
+             VerticalAlignment="Bottom"
+             IsHitTestVisible="False">
+      <Ellipse.Fill>
+        <RadialGradientBrush>
+          <GradientStop Color="#553F9DC6" Offset="0" />
+          <GradientStop Color="#003F9DC6" Offset="1" />
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+
+    <Border Grid.Row="0"
+            Background="#A10A1724"
+            BorderBrush="#285BC8D8"
+            BorderThickness="0,0,0,1">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="14,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+          <Image Width="18" Height="18" Source="{StaticResource WaterReminderIcon}" />
+          <TextBlock Margin="8,0,0,0"
+                     VerticalAlignment="Center"
+                     FontFamily="Segoe UI Semibold"
+                     FontSize="10"
+                     Foreground="#BFD5E4EC"
+                     Text="WATER REMINDER" />
+          <Border Margin="9,0,0,0" Padding="6,2" Background="#244FC9D7" CornerRadius="6">
+            <TextBlock FontFamily="Segoe UI Semibold" FontSize="8" Foreground="{StaticResource CyanBrush}" Text="PREVIEW" />
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button Content="—"
+                  Style="{StaticResource CaptionButton}"
+                  shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                  Click="MinimizeWindow_Click" />
+          <Button Content="×"
+                  Tag="Close"
+                  Style="{StaticResource CaptionButton}"
+                  shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                  Click="CloseWindow_Click" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" Margin="28,16,28,20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="12" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock FontSize="27" FontWeight="Bold" Text="喝水提醒" />
+          <TextBlock Margin="0,2,0,0"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource MutedBrush}"
+                     Text="护眼 · 起身优先 · 饮水记录" />
+        </StackPanel>
+        <Border Grid.Column="1"
+                Padding="3"
+                VerticalAlignment="Center"
+                Background="#74303A4A"
+                BorderBrush="#225DCCE0"
+                BorderThickness="1"
+                CornerRadius="14">
+          <StackPanel Orientation="Horizontal">
+            <RadioButton x:Name="TodayTab" Content="今天" Tag="today" IsChecked="True" Style="{StaticResource TabButton}" Checked="Tab_Checked" />
+            <RadioButton x:Name="HistoryTab" Content="近 7 天" Tag="history" Style="{StaticResource TabButton}" Checked="Tab_Checked" />
+            <RadioButton x:Name="SettingsTab" Content="设置" Tag="settings" Style="{StaticResource TabButton}" Checked="Tab_Checked" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Grid Grid.Row="2">
+        <ScrollViewer x:Name="TodayPage"
+                      VerticalScrollBarVisibility="Hidden"
+                      HorizontalScrollBarVisibility="Disabled"
+                      PanningMode="VerticalOnly">
+          <StackPanel Margin="4,1,4,0">
+            <TextBlock x:Name="WellnessText"
+                       TextAlignment="Center"
+                       FontSize="15"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource CyanBrush}" />
+            <TextBlock x:Name="NextReminderText"
+                       Margin="0,3,0,0"
+                       TextAlignment="Center"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource MutedBrush}" />
+
+            <TextBlock x:Name="TotalText"
+                       Margin="0,8,0,0"
+                       TextAlignment="Center"
+                       FontFamily="Segoe UI Semibold"
+                       FontSize="44"
+                       FontWeight="Bold" />
+            <TextBlock x:Name="GoalText"
+                       Margin="0,-4,0,0"
+                       TextAlignment="Center"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource MutedBrush}" />
+            <TextBlock x:Name="PaceText"
+                       Margin="0,3,0,1"
+                       TextAlignment="Center"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource CyanBrush}" />
+
+            <Grid Width="332" Height="260" HorizontalAlignment="Center" Margin="0,1,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="146" />
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="146" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="238" />
+                <RowDefinition Height="22" />
+              </Grid.RowDefinitions>
+              <controls:BottleControl x:Name="FirstBottle" Grid.Column="0" Width="146" Height="238" />
+              <controls:BottleControl x:Name="SecondBottle" Grid.Column="2" Width="146" Height="238" />
+              <TextBlock Grid.Row="1"
+                         Grid.Column="0"
+                         VerticalAlignment="Center"
+                         TextAlignment="Center"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource MutedBrush}"
+                         Text="第 1 杯" />
+              <TextBlock Grid.Row="1"
+                         Grid.Column="2"
+                         VerticalAlignment="Center"
+                         TextAlignment="Center"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource MutedBrush}"
+                         Text="第 2 杯" />
+            </Grid>
+            <TextBlock x:Name="OverflowText"
+                       Margin="0,0,0,4"
+                       TextAlignment="Center"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource CyanBrush}" />
+
+            <TextBlock Text="记录本次饮水"
+                       TextAlignment="Center"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource MutedBrush}" />
+            <UniformGrid Columns="3" Margin="42,6,42,0">
+              <Button Content="+50" Tag="50" Style="{StaticResource WaterAmountButton}" Margin="4" Click="AddWater_Click" />
+              <Button Content="+100" Tag="100" Style="{StaticResource WaterAmountButton}" Margin="4" Click="AddWater_Click" />
+              <Button Content="+250" Tag="250" Style="{StaticResource WaterAmountButton}" Margin="4" Click="AddWater_Click" />
+              <Button Content="+500" Tag="500" Style="{StaticResource WaterAmountButton}" Margin="4" Click="AddWater_Click" />
+              <Button Content="+850" Tag="850" Style="{StaticResource WaterAmountButton}" Margin="4" Click="AddWater_Click" />
+              <Button Content="+1000" Tag="1000" Style="{StaticResource WaterAmountButton}" Margin="4" Click="AddWater_Click" />
+            </UniformGrid>
+            <Button x:Name="UndoButton"
+                    Content="撤销上次记录"
+                    HorizontalAlignment="Center"
+                    Margin="0,6,0,0"
+                    Padding="13,5"
+                    FontSize="12"
+                    Style="{StaticResource PillButton}"
+                    Click="UndoButton_Click" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="HistoryPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="4,2,8,4">
+            <TextBlock Text="最近 7 天" FontSize="22" FontWeight="Bold" />
+            <TextBlock x:Name="HistorySummaryText" Margin="0,7,0,8" FontSize="13" LineHeight="21" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" />
+            <controls:HistoryChartControl x:Name="HistoryChart" Height="380" Margin="0,8,0,4" />
+            <Border Background="#33203142" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="14" Padding="14" Margin="0,10,0,0">
+              <TextBlock Text="柱形显示每日饮水进度；柱形下方的蓝色、橙色短线分别显示护眼和起身完成率。记录只保留最近 7 个日历日。" FontSize="12" LineHeight="20" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" />
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <Grid x:Name="SettingsPage" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+
+          <StackPanel Margin="4,1,4,0">
+            <TextBlock FontSize="22" FontWeight="Bold" Text="设置" />
+            <TextBlock Margin="0,3,0,0"
+                       FontSize="12"
+                       Foreground="{StaticResource MutedBrush}"
+                       Text="按你的工作节奏安排提醒，修改后统一保存。" />
+          </StackPanel>
+
+          <ScrollViewer Grid.Row="1"
+                        Margin="0,12,0,10"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled"
+                        PanningMode="VerticalOnly">
+            <StackPanel Margin="4,0,10,2">
+              <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource SettingsSectionTitle}" Text="饮水计划" />
+                  <TextBlock Margin="0,3,0,10"
+                             Style="{StaticResource SettingsSectionHint}"
+                             Text="设置每日目标和双水杯刻度，今天页会立即按新数值更新。" />
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="110" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="40" /><RowDefinition Height="40" /><RowDefinition Height="40" /></Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource SettingsLabel}" Text="每日目标" />
+                    <TextBox x:Name="GoalBox" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Column="2" Style="{StaticResource UnitLabel}" Text="ml" />
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingsLabel}" Text="水杯容量" />
+                    <TextBox x:Name="CapacityBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="ml" />
+                    <TextBlock Grid.Row="2" Style="{StaticResource SettingsLabel}" Text="标记刻度" />
+                    <TextBox x:Name="MarkBox" Grid.Row="2" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="ml" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+
+              <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource SettingsSectionTitle}" Text="工作时段" />
+                  <TextBlock Margin="0,3,0,10"
+                             Style="{StaticResource SettingsSectionHint}"
+                             Text="提醒只在上午和下午工作时段运行，午休期间自动暂停。时间格式为 HH:mm。" />
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="110" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="40" /><RowDefinition Height="40" /><RowDefinition Height="40" /><RowDefinition Height="40" /></Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource SettingsLabel}" Text="上午开始" />
+                    <TextBox x:Name="StartTimeBox" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Column="2" Style="{StaticResource UnitLabel}" Text="时" />
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingsLabel}" Text="午休开始" />
+                    <TextBox x:Name="LunchStartBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="时" />
+                    <TextBlock Grid.Row="2" Style="{StaticResource SettingsLabel}" Text="下午开始" />
+                    <TextBox x:Name="AfternoonStartBox" Grid.Row="2" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="时" />
+                    <TextBlock Grid.Row="3" Style="{StaticResource SettingsLabel}" Text="下班时间" />
+                    <TextBox x:Name="EndTimeBox" Grid.Row="3" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="3" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="时" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+
+              <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource SettingsSectionTitle}" Text="护眼与起身" />
+                  <TextBlock Margin="0,3,0,12"
+                             Style="{StaticResource SettingsSectionHint}"
+                             Text="这两类健康提醒优先于饮水提醒，避免多个提醒同时弹出。" />
+
+                  <CheckBox x:Name="EyeEnabledCheck"
+                            Content="启用重点护眼提醒"
+                            Style="{StaticResource ToggleCheckBox}" />
+                  <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="110" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="40" /><RowDefinition Height="40" /></Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource SettingsLabel}" Text="护眼间隔" />
+                    <TextBox x:Name="EyeIntervalBox" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Column="2" Style="{StaticResource UnitLabel}" Text="分" />
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingsLabel}" Text="护眼时长" />
+                    <TextBox x:Name="EyeBreakBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="秒" />
+                  </Grid>
+
+                  <Border Height="1" Margin="0,12" Background="#315DCCE0" />
+
+                  <CheckBox x:Name="MovementEnabledCheck"
+                            Content="启用重点起身提醒"
+                            Style="{StaticResource ToggleCheckBox}" />
+                  <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="110" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="40" /><RowDefinition Height="40" /><RowDefinition Height="40" /></Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource SettingsLabel}" Text="久坐间隔" />
+                    <TextBox x:Name="MovementIntervalBox" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Column="2" Style="{StaticResource UnitLabel}" Text="分" />
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingsLabel}" Text="活动时长" />
+                    <TextBox x:Name="MovementBreakBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="分" />
+                    <TextBlock Grid.Row="2" Style="{StaticResource SettingsLabel}" Text="稍后提醒" />
+                    <TextBox x:Name="MovementSnoozeBox" Grid.Row="2" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="分" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+
+              <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource SettingsSectionTitle}" Text="饮水提醒" />
+                  <TextBlock Margin="0,3,0,10"
+                             Style="{StaticResource SettingsSectionHint}"
+                             Text="应用会按进度判断是否需要提示，不会把每次检查都变成弹窗。" />
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="110" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="40" /><RowDefinition Height="40" /></Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource SettingsLabel}" Text="检查间隔" />
+                    <TextBox x:Name="WaterIntervalBox" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Column="2" Style="{StaticResource UnitLabel}" Text="分" />
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingsLabel}" Text="稍后提醒" />
+                    <TextBox x:Name="WaterSnoozeBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource SettingsTextBox}" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource UnitLabel}" Text="分" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+
+              <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource SettingsSectionTitle}" Text="应用行为" />
+                  <TextBlock Margin="0,3,0,12"
+                             Style="{StaticResource SettingsSectionHint}"
+                             Text="控制提示音、任务栏图标和登录 Windows 后的启动方式。" />
+                  <CheckBox x:Name="SoundCheck"
+                            Content="提醒时播放提示音"
+                            Style="{StaticResource ToggleCheckBox}" />
+                  <CheckBox x:Name="TaskbarCheck"
+                            Margin="0,10,0,0"
+                            Content="主窗口打开时显示任务栏图标"
+                            Style="{StaticResource ToggleCheckBox}" />
+                  <CheckBox x:Name="LoginCheck"
+                            Margin="0,10,0,0"
+                            Content="登录 Windows 后自动启动"
+                            Style="{StaticResource ToggleCheckBox}" />
+                </StackPanel>
+              </Border>
+
+              <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource SettingsSectionTitle}" Text="测试与通知" />
+                  <TextBlock Margin="0,3,0,10"
+                             Style="{StaticResource SettingsSectionHint}"
+                             Text="先逐一测试三类提醒，再检查系统通知是否符合你的使用习惯。" />
+                  <UniformGrid Columns="3">
+                    <Button Content="护眼" Tag="eye" Style="{StaticResource PillButton}" Margin="0,0,6,0" Click="TestReminder_Click" />
+                    <Button Content="起身" Tag="movement" Style="{StaticResource PillButton}" Margin="3,0" Click="TestReminder_Click" />
+                    <Button Content="饮水" Tag="water" Style="{StaticResource PillButton}" Margin="6,0,0,0" Click="TestReminder_Click" />
+                  </UniformGrid>
+                  <Border Height="1" Margin="0,14,0,12" Background="#315DCCE0" />
+                  <TextBlock FontSize="13" FontWeight="SemiBold" Text="Windows 通知" />
+                  <TextBlock Margin="0,4,0,0"
+                             Style="{StaticResource SettingsSectionHint}"
+                             Text="系统横幅受 Windows“通知”和“请勿打扰”设置影响；应用内提醒卡不依赖通知权限。" />
+                  <Button Margin="0,10,0,0"
+                          HorizontalAlignment="Left"
+                          Content="打开 Windows 通知设置"
+                          Style="{StaticResource PillButton}"
+                          Click="OpenNotificationSettings_Click" />
+                </StackPanel>
+              </Border>
+
+              <Button Margin="0,0,0,4"
+                      HorizontalAlignment="Left"
+                      Content="退出喝水提醒"
+                      Style="{StaticResource DangerButton}"
+                      Click="QuitButton_Click" />
+            </StackPanel>
+          </ScrollViewer>
+
+          <Border Grid.Row="2"
+                  Padding="12,10"
+                  Background="#E9122233"
+                  BorderBrush="#4C63E2EA"
+                  BorderThickness="1"
+                  CornerRadius="14">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock x:Name="SettingsMessageText"
+                         Margin="2,0,12,0"
+                         VerticalAlignment="Center"
+                         FontSize="12"
+                         Foreground="{StaticResource MutedBrush}"
+                         LineHeight="18"
+                         Text="修改后点击保存并应用"
+                         TextWrapping="Wrap" />
+              <Button Grid.Column="1"
+                      Content="保存并应用"
+                      Style="{StaticResource PrimaryButton}"
+                      Click="SaveSettings_Click" />
+            </Grid>
+          </Border>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
