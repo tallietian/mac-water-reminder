@@ -40,8 +40,8 @@ SITE_URL=https://example.com npm run build
 - 输出目录：`dist`
 - Node.js：24
 - Pages 项目：`mac-water-reminder`
-- 正式网址：`https://mac-water-reminder-5to.pages.dev`
-- 环境变量：`SITE_URL=https://mac-water-reminder-5to.pages.dev`
+- 正式网址：`https://mac-water-reminder.pages.dev`
+- 环境变量：`SITE_URL=https://mac-water-reminder.pages.dev`
 
 当前通过 Cloudflare Pages Direct Upload 发布，尚未绑定自定义域名。部署前应使用正式网址重新构建，确保 canonical、robots.txt 和 sitemap 指向线上地址。
 
