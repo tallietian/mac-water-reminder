@@ -59,6 +59,7 @@ static NSColor *WRUIGraphite(CGFloat alpha) {
 @property (nonatomic, strong) NSButton *eyeCheck;
 @property (nonatomic, strong) NSButton *movementCheck;
 @property (nonatomic, strong) NSButton *soundCheck;
+@property (nonatomic, strong) NSButton *dockCheck;
 @property (nonatomic, strong) NSButton *loginCheck;
 @property (nonatomic, strong) NSTextField *settingsMessageLabel;
 @property (nonatomic, strong) NSTextField *notificationStatusLabel;
@@ -413,6 +414,10 @@ static NSColor *WRUIGraphite(CGFloat alpha) {
 
     [stack addArrangedSubview:[self spacerWithHeight:4]];
     [stack addArrangedSubview:[self sectionLabel:@"系统"]];
+    self.dockCheck = [NSButton checkboxWithTitle:@"在程序坞中显示图标（方便重新打开和退出）" target:nil action:nil];
+    self.dockCheck.font = [NSFont systemFontOfSize:12 weight:NSFontWeightMedium];
+    self.dockCheck.contentTintColor = WRUIWarmWhite(0.86);
+    [stack addArrangedSubview:self.dockCheck];
     self.loginCheck = [NSButton checkboxWithTitle:@"登录 Mac 后自动启动" target:nil action:nil];
     self.loginCheck.font = [NSFont systemFontOfSize:12 weight:NSFontWeightMedium];
     self.loginCheck.contentTintColor = WRUIWarmWhite(0.86);
@@ -574,6 +579,7 @@ static NSColor *WRUIGraphite(CGFloat alpha) {
     settings.eyeRemindersEnabled = self.eyeCheck.state == NSControlStateValueOn;
     settings.movementRemindersEnabled = self.movementCheck.state == NSControlStateValueOn;
     settings.soundEnabled = self.soundCheck.state == NSControlStateValueOn;
+    settings.showInDock = self.dockCheck.state == NSControlStateValueOn;
     BOOL requestedLogin = self.loginCheck.state == NSControlStateValueOn;
 
     NSString *validationMessage = nil;
@@ -587,7 +593,7 @@ static NSColor *WRUIGraphite(CGFloat alpha) {
     settings.launchAtLogin = self.loginCheck.state == NSControlStateValueOn;
     [self.store saveSettings:settings];
     self.settingsMessageLabel.textColor = WRUICyan(0.92);
-    self.settingsMessageLabel.stringValue = loginMessage.length > 0 ? loginMessage : @"已保存，提醒时间已更新。";
+    self.settingsMessageLabel.stringValue = loginMessage.length > 0 ? loginMessage : @"已保存并应用。";
     [self refreshAnimated:NO];
 }
 
@@ -726,6 +732,7 @@ static NSColor *WRUIGraphite(CGFloat alpha) {
     self.eyeCheck.state = settings.eyeRemindersEnabled ? NSControlStateValueOn : NSControlStateValueOff;
     self.movementCheck.state = settings.movementRemindersEnabled ? NSControlStateValueOn : NSControlStateValueOff;
     self.soundCheck.state = settings.soundEnabled ? NSControlStateValueOn : NSControlStateValueOff;
+    self.dockCheck.state = settings.showInDock ? NSControlStateValueOn : NSControlStateValueOff;
     self.startPicker.dateValue = WRDateAtMinuteOfDay([NSDate date], settings.activeStartMinute, self.store.calendar);
     self.lunchStartPicker.dateValue = WRDateAtMinuteOfDay([NSDate date], settings.lunchStartMinute, self.store.calendar);
     self.afternoonStartPicker.dateValue = WRDateAtMinuteOfDay([NSDate date], settings.afternoonStartMinute, self.store.calendar);

@@ -33,6 +33,7 @@ static NSString * const WRMovementSnoozeKey = @"settings.movementSnoozeMinutes";
 static NSString * const WREyeEnabledKey = @"settings.eyeRemindersEnabled";
 static NSString * const WRMovementEnabledKey = @"settings.movementRemindersEnabled";
 static NSString * const WRSoundKey = @"settings.soundEnabled";
+static NSString * const WRShowInDockKey = @"settings.showInDock";
 static NSString * const WRLaunchAtLoginKey = @"settings.launchAtLogin";
 
 static NSString * const WREyeDueMetric = @"eyeDue";
@@ -61,6 +62,7 @@ static NSString * const WRMovementCompletedMetric = @"movementCompleted";
         WREyeEnabledKey: @YES,
         WRMovementEnabledKey: @YES,
         WRSoundKey: @YES,
+        WRShowInDockKey: @YES,
         WRLaunchAtLoginKey: @NO,
     }];
 }
@@ -85,6 +87,7 @@ static NSString * const WRMovementCompletedMetric = @"movementCompleted";
     settings.eyeRemindersEnabled = [defaults boolForKey:WREyeEnabledKey];
     settings.movementRemindersEnabled = [defaults boolForKey:WRMovementEnabledKey];
     settings.soundEnabled = [defaults boolForKey:WRSoundKey];
+    settings.showInDock = [defaults boolForKey:WRShowInDockKey];
     settings.launchAtLogin = [defaults boolForKey:WRLaunchAtLoginKey];
     return settings;
 }
@@ -107,6 +110,7 @@ static NSString * const WRMovementCompletedMetric = @"movementCompleted";
     [defaults setBool:self.eyeRemindersEnabled forKey:WREyeEnabledKey];
     [defaults setBool:self.movementRemindersEnabled forKey:WRMovementEnabledKey];
     [defaults setBool:self.soundEnabled forKey:WRSoundKey];
+    [defaults setBool:self.showInDock forKey:WRShowInDockKey];
     [defaults setBool:self.launchAtLogin forKey:WRLaunchAtLoginKey];
 }
 
@@ -165,6 +169,7 @@ static NSString * const WRMovementCompletedMetric = @"movementCompleted";
     copy.eyeRemindersEnabled = self.eyeRemindersEnabled;
     copy.movementRemindersEnabled = self.movementRemindersEnabled;
     copy.soundEnabled = self.soundEnabled;
+    copy.showInDock = self.showInDock;
     copy.launchAtLogin = self.launchAtLogin;
     return copy;
 }

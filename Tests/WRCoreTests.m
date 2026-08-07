@@ -29,10 +29,14 @@ int main(void) {
         [testDefaults removePersistentDomainForName:suiteName];
         WRSettings *registeredDefaults = [WRSettings loadFromUserDefaults:testDefaults];
         WRCheck(registeredDefaults.eyeBreakSeconds == 50, @"旧数据缺少护眼时长时应自动采用 50 秒默认值");
+        WRCheck(registeredDefaults.showInDock, @"旧数据缺少程序坞设置时应默认显示图标");
         registeredDefaults.eyeBreakSeconds = 75;
+        registeredDefaults.showInDock = NO;
         [registeredDefaults saveToUserDefaults:testDefaults];
         WRCheck([WRSettings loadFromUserDefaults:testDefaults].eyeBreakSeconds == 75,
                 @"护眼时长保存后应能正确读取");
+        WRCheck(![WRSettings loadFromUserDefaults:testDefaults].showInDock,
+                @"程序坞显示设置保存后应能正确读取");
         [testDefaults removePersistentDomainForName:suiteName];
 
         WRSettings *settings = [[WRSettings alloc] init];

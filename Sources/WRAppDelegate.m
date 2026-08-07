@@ -19,8 +19,8 @@
 @implementation WRAppDelegate
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
-    [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
     self.store = [[WRStore alloc] initWithUserDefaults:NSUserDefaults.standardUserDefaults];
+    [self updateActivationPolicy];
     self.scheduler = [[WRReminderScheduler alloc] initWithStore:self.store];
     self.restOverlayController = [[WRRestOverlayController alloc] init];
     self.mainViewController = [[WRMainViewController alloc] initWithStore:self.store scheduler:self.scheduler];
@@ -32,6 +32,7 @@
     self.popover.contentViewController = self.mainViewController;
 
     self.statusItem = [NSStatusBar.systemStatusBar statusItemWithLength:NSSquareStatusItemLength];
+    self.statusItem.autosaveName = @"com.tallie.waterreminder.status";
     NSStatusBarButton *button = self.statusItem.button;
     button.target = self;
     button.action = @selector(statusItemClicked:);
@@ -187,7 +188,17 @@
 }
 
 - (void)storeChanged:(NSNotification *)notification {
+    [self updateActivationPolicy];
     [self updateStatusItem];
+}
+
+- (void)updateActivationPolicy {
+    NSApplicationActivationPolicy policy = self.store.settings.showInDock
+        ? NSApplicationActivationPolicyRegular
+        : NSApplicationActivationPolicyAccessory;
+    if (NSApp.activationPolicy != policy) {
+        [NSApp setActivationPolicy:policy];
+    }
 }
 
 - (void)accessibilityChanged:(NSNotification *)notification {

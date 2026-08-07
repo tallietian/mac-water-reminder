@@ -36,6 +36,7 @@ FOUNDATION_EXPORT NSString * const WRWellnessTypeMovement;
 @property (nonatomic) BOOL eyeRemindersEnabled;
 @property (nonatomic) BOOL movementRemindersEnabled;
 @property (nonatomic) BOOL soundEnabled;
+@property (nonatomic) BOOL showInDock;
 @property (nonatomic) BOOL launchAtLogin;
 
 + (void)registerDefaultsInUserDefaults:(NSUserDefaults *)defaults;
