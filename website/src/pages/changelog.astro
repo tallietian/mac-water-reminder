@@ -1,0 +1,206 @@
+---
+import { getCollection, render } from "astro:content";
+import ButtonLink from "../components/ButtonLink.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { appMeta } from "../data/app";
+import type { ReleaseEntry } from "../data/types";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const description = `查看喝水提醒的版本更新、兼容性和已知限制。当前公开版本为 v${appMeta.version}，Build ${appMeta.build}。`;
+const entries = (await getCollection("changelog")).sort((a, b) => b.data.order - a.data.order);
+
+const current = entries[0];
+if (!current) {
+  throw new Error("更新记录不能为空");
+}
+
+if (current.data.version !== appMeta.version || current.data.build !== appMeta.build) {
+  throw new Error("AppMeta 与最新更新记录的版本号不一致");
+}
+
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => {
+    const meta: ReleaseEntry = entry.data;
+    const { Content } = await render(entry);
+    return { meta, Content };
+  })
+);
+---
+
+<BaseLayout title="更新记录" description={description}>
+  <PageIntro
+    eyebrow="Changelog"
+    title="每次更新，只记录有证据的变化。"
+    description="这里不展示虚构发布日期、下载量或不存在的历史版本。发布文件和最终说明以 GitHub Releases 为准。"
+  >
+    <div class="current-version">
+      <span>当前公开版</span>
+      <strong>v{appMeta.version} · Build {appMeta.build}</strong>
+    </div>
+  </PageIntro>
+
+  <section class="section changelog-section" aria-labelledby="history-title">
+    <div class="container changelog-grid">
+      <aside class="changelog-aside">
+        <p class="eyebrow">Release history</p>
+        <h2 id="history-title">版本记录</h2>
+        <p>新增版本时，在内容目录中加入一份结构化 Markdown，并同步更新统一的 App 版本信息。</p>
+      </aside>
+
+      <div class="release-list">
+        {renderedEntries.map(({ meta, Content }, index) => (
+          <article class="release" aria-labelledby={`release-${meta.version.replaceAll(".", "-")}`}>
+            <header class="release__header">
+              <div>
+                <span class="release__state">{index === 0 ? "Current" : "Previous"}</span>
+                <h2 id={`release-${meta.version.replaceAll(".", "-")}`}>v{meta.version}</h2>
+              </div>
+              <span class="release__build">Build {meta.build}</span>
+            </header>
+            <p class="release__summary">{meta.summary}</p>
+            <div class="release__body prose">
+              <Content />
+            </div>
+            <footer class="release__footer">
+              <ButtonLink href={meta.releaseUrl} label="查看 GitHub Release" variant="secondary" />
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .current-version {
+    display: inline-grid;
+    gap: 0.18rem;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: rgba(200, 225, 226, 0.045);
+  }
+
+  .current-version span {
+    color: #879390;
+    font-size: 0.66rem;
+  }
+
+  .current-version strong {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.86rem;
+  }
+
+  .changelog-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .changelog-grid {
+    display: grid;
+    grid-template-columns: minmax(13rem, 0.45fr) minmax(0, 1fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: start;
+  }
+
+  .changelog-aside {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .changelog-aside h2 {
+    margin: 0;
+    font-size: 1.45rem;
+  }
+
+  .changelog-aside > p:last-child {
+    margin: 1rem 0 0;
+    color: #899592;
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+
+  .release-list {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .release {
+    padding: clamp(1.4rem, 4vw, 2.7rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(200, 225, 226, 0.025);
+  }
+
+  .release__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .release__state {
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .release__header h2 {
+    margin: 0.4rem 0 0;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 520;
+    letter-spacing: -0.07em;
+    line-height: 1;
+  }
+
+  .release__build {
+    color: #82908d;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.68rem;
+  }
+
+  .release__summary {
+    margin: 1.5rem 0 0;
+    color: #c4c6c0;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .release__body {
+    margin-top: 2rem;
+  }
+
+  .release__body :global(h2) {
+    margin-top: 2.3rem;
+    font-size: 1.2rem;
+  }
+
+  .release__body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .release__body :global(li) {
+    font-size: 0.88rem;
+  }
+
+  .release__footer {
+    margin-top: 2rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 48rem) {
+    .changelog-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .changelog-aside {
+      position: static;
+    }
+  }
+</style>

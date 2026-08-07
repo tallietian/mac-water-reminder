@@ -1,0 +1,564 @@
+---
+const shots = [
+  {
+    className: "slice--today",
+    src: "/screenshots/today-complete.png",
+    optimizedSrc: "/screenshots/optimized/today-complete.webp",
+    width: 868,
+    height: 1236,
+    alt: "半透明深蓝色喝水提醒今日界面叠在 macOS 桌面背景上，显示 850 毫升饮水、护眼 3/4 和起身 1/2",
+  },
+  {
+    className: "slice--week",
+    src: "/screenshots/week-complete.png",
+    optimizedSrc: "/screenshots/optimized/week-complete.webp",
+    width: 862,
+    height: 1218,
+    alt: "半透明喝水提醒最近七天界面，显示每日饮水量、护眼和起身完成情况",
+  },
+  {
+    className: "slice--settings-top",
+    src: "/screenshots/settings-options-top.png",
+    optimizedSrc: "/screenshots/optimized/settings-options-top.webp",
+    width: 882,
+    height: 1232,
+    alt: "喝水提醒完整设置界面上段，显示饮水目标、工作时段、护眼间隔和护眼时长选项",
+  },
+  {
+    className: "slice--settings-middle",
+    src: "/screenshots/settings-options-middle.png",
+    optimizedSrc: "/screenshots/optimized/settings-options-middle.webp",
+    width: 854,
+    height: 1226,
+    alt: "喝水提醒完整设置界面中段，显示久坐间隔、活动时长、提示音和饮水提醒选项",
+  },
+  {
+    className: "slice--settings-bottom",
+    src: "/screenshots/settings-options-bottom.png",
+    optimizedSrc: "/screenshots/optimized/settings-options-bottom.webp",
+    width: 866,
+    height: 1232,
+    alt: "喝水提醒完整设置界面下段，显示程序坞图标、登录后启动、保存应用和通知权限选项",
+  },
+  {
+    className: "slice--notification-history",
+    src: "/screenshots/movement-notification-history.png",
+    optimizedSrc: "/screenshots/optimized/movement-notification-history.webp",
+    width: 778,
+    height: 1248,
+    alt: "macOS 通知中心里的喝水提醒历史，多次提示现在站起来并活动五分钟",
+  },
+  {
+    className: "slice--eye",
+    src: "/screenshots/eye-break.png",
+    optimizedSrc: "/screenshots/optimized/eye-break.webp",
+    width: 788,
+    height: 514,
+    alt: "喝水提醒的护眼休息浮层，提示把视线移到约六米外并显示倒计时",
+  },
+  {
+    className: "slice--stand",
+    src: "/screenshots/stand-up.png",
+    optimizedSrc: "/screenshots/optimized/stand-up.webp",
+    width: 1016,
+    height: 488,
+    alt: "喝水提醒的起身活动浮层，可开始五分钟活动、稍后十分钟或跳过",
+  },
+  {
+    className: "slice--activity",
+    src: "/screenshots/activity-session.png",
+    optimizedSrc: "/screenshots/optimized/activity-session.webp",
+    width: 1030,
+    height: 480,
+    alt: "喝水提醒的活动进行中浮层，显示五分钟活动倒计时",
+  },
+  {
+    className: "slice--water",
+    src: "/screenshots/water-notification.png",
+    optimizedSrc: "/screenshots/optimized/water-notification.webp",
+    width: 780,
+    height: 184,
+    alt: "macOS 系统中的喝水提醒通知，提示上班先喝一杯水",
+  },
+];
+---
+
+<div class="app-showcase">
+  <div class="slice-gallery" role="list" aria-label="喝水提醒 App 实际使用截图切片">
+    {
+      shots.map((shot) => (
+        <figure class:list={["slice", shot.className]} role="listitem">
+          <button
+            class="slice__trigger"
+            type="button"
+            data-showcase-src={shot.src}
+            data-showcase-alt={shot.alt}
+            aria-label={`放大查看截图：${shot.alt}`}
+          >
+            <picture>
+              <source srcset={shot.optimizedSrc} type="image/webp" />
+              <img
+                src={shot.src}
+                width={shot.width}
+                height={shot.height}
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+                alt={shot.alt}
+              />
+            </picture>
+            <span class="slice__wave slice__wave--surface" aria-hidden="true"></span>
+            <span class="slice__wave slice__wave--caustic" aria-hidden="true"></span>
+          </button>
+        </figure>
+      ))
+    }
+  </div>
+
+  <p class="app-showcase__note">
+    <span aria-hidden="true">↳</span>
+    所有切片均来自 App 实际运行画面；主面板使用 macOS 原生 HUD 半透明材质，让桌面背景从窗口后方隐约透出。网页未修改截图内容。
+  </p>
+
+  <dialog class="showcase-lightbox" aria-label="放大的 App 实际运行截图">
+    <div class="showcase-lightbox__stage">
+      <img class="showcase-lightbox__image" alt="" />
+    </div>
+    <button class="showcase-lightbox__close" type="button" aria-label="关闭放大截图">×</button>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".app-showcase").forEach((showcase) => {
+    if (showcase.dataset.lightboxReady === "true") return;
+
+    const dialog = showcase.querySelector<HTMLDialogElement>(".showcase-lightbox");
+    const stage = showcase.querySelector<HTMLElement>(".showcase-lightbox__stage");
+    const image = showcase.querySelector<HTMLImageElement>(".showcase-lightbox__image");
+    const closeButton = showcase.querySelector<HTMLButtonElement>(".showcase-lightbox__close");
+
+    if (!dialog || !stage || !image || !closeButton) return;
+
+    showcase.dataset.lightboxReady = "true";
+    let opener: HTMLButtonElement | null = null;
+
+    showcase.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const trigger = target.closest<HTMLButtonElement>("[data-showcase-src]");
+      if (!trigger) return;
+
+      const src = trigger.dataset.showcaseSrc;
+      if (!src) return;
+
+      opener = trigger;
+      image.src = src;
+      image.alt = trigger.dataset.showcaseAlt ?? "喝水提醒 App 实际运行截图";
+
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+        document.documentElement.classList.add("showcase-lightbox-open");
+      } else {
+        window.open(src, "_blank", "noopener,noreferrer");
+      }
+    });
+
+    closeButton.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog || event.target === stage) dialog.close();
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("showcase-lightbox-open");
+      image.removeAttribute("src");
+      image.alt = "";
+      opener?.focus();
+      opener = null;
+    });
+  });
+</script>
+
+<style>
+  .app-showcase {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .slice-gallery {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(3.3rem, 4.8vw, 4.15rem);
+    gap: clamp(0.65rem, 1.4vw, 1rem);
+  }
+
+  .slice {
+    --image-position: 50% 50%;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(200, 225, 226, 0.18);
+    border-radius: clamp(0.9rem, 1.7vw, 1.45rem);
+    background: #11191c;
+    box-shadow: 0 1.7rem 4.8rem rgba(0, 0, 0, 0.32);
+  }
+
+  .slice::after {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+    content: "";
+    pointer-events: none;
+  }
+
+  .slice__trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: #0e1517;
+    color: inherit;
+    cursor: zoom-in;
+  }
+
+  .slice__trigger:focus-visible {
+    outline: 0.18rem solid var(--water-bright);
+    outline-offset: -0.32rem;
+  }
+
+  .slice picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slice img {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-position);
+    background: #0e1517;
+    transition: transform 420ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+
+  .slice__wave {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .slice__wave--surface {
+    right: -18%;
+    bottom: -34%;
+    left: -18%;
+    height: 62%;
+    border-radius: 48% 52% 0 0 / 14% 18% 0 0;
+    background: linear-gradient(180deg, rgba(104, 224, 231, 0.14), rgba(36, 149, 162, 0.025) 38%, rgba(36, 149, 162, 0.08));
+    box-shadow: inset 0 1px rgba(204, 255, 253, 0.34), 0 -1.2rem 3.2rem rgba(104, 224, 231, 0.07);
+    mix-blend-mode: screen;
+    opacity: 0.68;
+    transform: translate3d(-1.5%, 2%, 0) rotate(-1deg) scaleX(1.04);
+    transform-origin: 50% 100%;
+  }
+
+  .slice__wave--caustic {
+    inset: -36%;
+    background:
+      radial-gradient(ellipse at 23% 40%, transparent 0 23%, rgba(154, 244, 241, 0.16) 24%, transparent 27%),
+      radial-gradient(ellipse at 72% 68%, transparent 0 27%, rgba(104, 224, 231, 0.12) 28%, transparent 31%),
+      radial-gradient(ellipse at 46% 84%, transparent 0 18%, rgba(255, 255, 255, 0.09) 19%, transparent 22%);
+    filter: blur(0.45rem);
+    mix-blend-mode: screen;
+    opacity: 0.24;
+    transform: translate3d(-4%, 3%, 0) rotate(-7deg) scale(1.08);
+  }
+
+  .slice--today {
+    --image-position: 50% 50%;
+    grid-column: 1 / 5;
+    grid-row: 1 / 8;
+  }
+
+  .slice--week {
+    --image-position: 50% 50%;
+    grid-column: 5 / 9;
+    grid-row: 2 / 9;
+  }
+
+  .slice--notification-history {
+    --image-position: 50% 0%;
+    grid-column: 9 / 13;
+    grid-row: 1 / 9;
+  }
+
+  .slice--settings-top {
+    --image-position: 50% 0%;
+    grid-column: 1 / 5;
+    grid-row: 8 / 15;
+  }
+
+  .slice--settings-middle {
+    --image-position: 50% 50%;
+    grid-column: 5 / 9;
+    grid-row: 9 / 16;
+  }
+
+  .slice--settings-bottom {
+    --image-position: 50% 100%;
+    grid-column: 9 / 13;
+    grid-row: 9 / 16;
+  }
+
+  .slice--today img,
+  .slice--week img,
+  .slice--settings-top img,
+  .slice--settings-middle img,
+  .slice--settings-bottom img {
+    object-fit: contain;
+  }
+
+  .slice--eye {
+    grid-column: 1 / 5;
+    grid-row: 15 / 18;
+  }
+
+  .slice--stand {
+    grid-column: 5 / 9;
+    grid-row: 16 / 19;
+  }
+
+  .slice--activity {
+    grid-column: 9 / 13;
+    grid-row: 16 / 19;
+  }
+
+  .slice--water {
+    grid-column: 1 / 5;
+    grid-row: 18 / 20;
+  }
+
+  .app-showcase__note {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    width: fit-content;
+    margin: 0 0 0 auto;
+    color: #82908e;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: clamp(0.66rem, 1vw, 0.76rem);
+    line-height: 1.65;
+    text-align: right;
+  }
+
+  .app-showcase__note span {
+    color: var(--water-bright);
+  }
+
+  .showcase-lightbox {
+    width: min(94vw, 92rem);
+    max-width: none;
+    height: min(92vh, 62rem);
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    color: var(--warm-white);
+  }
+
+  .showcase-lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .showcase-lightbox::backdrop {
+    background: rgba(2, 7, 9, 0.91);
+    backdrop-filter: blur(16px) saturate(0.7);
+  }
+
+  .showcase-lightbox__stage {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    padding: clamp(3.4rem, 7vw, 5.2rem) clamp(0.5rem, 3vw, 2rem) clamp(0.5rem, 2vw, 1.5rem);
+    place-items: center;
+  }
+
+  .showcase-lightbox__image {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(92vh - 6.7rem);
+    object-fit: contain;
+    border: 1px solid rgba(200, 225, 226, 0.24);
+    border-radius: clamp(0.7rem, 1.8vw, 1.3rem);
+    background: #0e1517;
+    box-shadow: 0 2.2rem 7rem rgba(0, 0, 0, 0.62);
+  }
+
+  .showcase-lightbox__close {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    display: grid;
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0;
+    border: 1px solid rgba(200, 225, 226, 0.22);
+    border-radius: 50%;
+    background: rgba(16, 24, 27, 0.78);
+    color: var(--warm-white);
+    font-size: 1.7rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    place-items: center;
+    backdrop-filter: blur(14px);
+    transition: border-color 160ms ease-out, background-color 160ms ease-out, transform 160ms ease-out;
+  }
+
+  .showcase-lightbox__close:hover {
+    border-color: rgba(154, 244, 241, 0.62);
+    background: rgba(28, 43, 46, 0.9);
+    transform: scale(1.04);
+  }
+
+  :global(html.showcase-lightbox-open) {
+    overflow: hidden;
+  }
+
+  @keyframes slice-water-surface {
+    0%,
+    100% {
+      transform: translate3d(-1.5%, 2%, 0) rotate(-1deg) scaleX(1.04);
+    }
+
+    50% {
+      transform: translate3d(1.5%, -7%, 0) rotate(1.15deg) scaleX(0.98);
+    }
+  }
+
+  @keyframes slice-water-caustic {
+    0% {
+      transform: translate3d(-5%, 4%, 0) rotate(-8deg) scale(1.08);
+    }
+
+    50% {
+      transform: translate3d(4%, -3%, 0) rotate(5deg) scale(1.16);
+    }
+
+    100% {
+      transform: translate3d(-5%, 4%, 0) rotate(-8deg) scale(1.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slice__wave--surface {
+      animation: slice-water-surface 6.8s ease-in-out infinite;
+    }
+
+    .slice__wave--caustic {
+      animation: slice-water-caustic 9.6s ease-in-out infinite;
+    }
+
+    .slice:nth-child(3n + 2) .slice__wave {
+      animation-delay: -2.4s;
+    }
+
+    .slice:nth-child(3n) .slice__wave {
+      animation-delay: -4.7s;
+    }
+
+    .slice:hover .slice__trigger img {
+      transform: scale(1.025);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .slice-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: clamp(2.9rem, 12vw, 4.8rem);
+      gap: 0.55rem;
+    }
+
+    .slice {
+      border-radius: 0.85rem;
+    }
+
+    .slice--today {
+      grid-column: 1;
+      grid-row: 1 / 6;
+    }
+
+    .slice--week {
+      grid-column: 2;
+      grid-row: 1 / 6;
+    }
+
+    .slice--settings-top {
+      grid-column: 1 / 3;
+      grid-row: 6 / 15;
+    }
+
+    .slice--settings-middle {
+      grid-column: 1 / 3;
+      grid-row: 15 / 24;
+    }
+
+    .slice--settings-bottom {
+      grid-column: 1 / 3;
+      grid-row: 24 / 33;
+    }
+
+    .slice--notification-history {
+      grid-column: 1 / 3;
+      grid-row: 33 / 43;
+    }
+
+    .slice--water {
+      grid-column: 1 / 3;
+      grid-row: 43 / 45;
+    }
+
+    .slice--eye {
+      grid-column: 1 / 3;
+      grid-row: 45 / 49;
+    }
+
+    .slice--stand {
+      grid-column: 1 / 3;
+      grid-row: 49 / 52;
+    }
+
+    .slice--activity {
+      grid-column: 1 / 3;
+      grid-row: 52 / 55;
+    }
+
+    .app-showcase__note {
+      margin-left: 0;
+      text-align: left;
+    }
+  }
+</style>

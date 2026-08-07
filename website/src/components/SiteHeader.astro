@@ -1,0 +1,312 @@
+---
+import { appMeta, primaryNav, windowsMeta } from "../data/app";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isCurrent = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+const isWindowsPage = currentPath.startsWith("/windows/");
+const headerDownload = isWindowsPage
+  ? { href: windowsMeta.downloadUrl, label: "下载 Windows 版" }
+  : { href: appMeta.releaseUrl, label: "下载 macOS 版" };
+---
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="brand" href="/" aria-label={`${appMeta.name}首页`}>
+      <img src="/app-icon.svg" width="38" height="38" alt="" />
+      <span class="brand__text">
+        <strong>{appMeta.name}</strong>
+        <small>桌面健康提醒</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {primaryNav.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a class="header-download" href={headerDownload.href}>
+      <span>{headerDownload.label}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <details class="mobile-nav">
+      <summary>
+        <span>菜单</span>
+        <span class="mobile-nav__mark" aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="移动端主导航">
+        {primaryNav.map((item) => (
+          <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+            <span>{item.label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+        <a href={headerDownload.href}>
+          <span>{headerDownload.label}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    right: 0;
+    left: 0;
+    padding-top: 0.75rem;
+    pointer-events: none;
+  }
+
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    min-height: 4.25rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.55rem 0.65rem 0.55rem 0.7rem;
+    border: 1px solid rgba(200, 225, 226, 0.13);
+    border-radius: 1.25rem;
+    background: rgba(12, 19, 21, 0.7);
+    box-shadow: 0 1rem 3.2rem rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(1.45rem) saturate(135%);
+    pointer-events: auto;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--warm-white);
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--warm-white);
+  }
+
+  .brand img {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.65rem;
+  }
+
+  .brand__text {
+    display: grid;
+    line-height: 1.18;
+  }
+
+  .brand__text strong {
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+  }
+
+  .brand__text small {
+    margin-top: 0.2rem;
+    color: #929d9c;
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+  }
+
+  .desktop-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.15rem;
+  }
+
+  .desktop-nav a {
+    padding: 0.55rem 0.72rem;
+    border-radius: 0.7rem;
+    color: #aeb5b3;
+    font-size: 0.82rem;
+    font-weight: 620;
+    text-decoration: none;
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+
+  .desktop-nav a:hover,
+  .desktop-nav a[aria-current="page"] {
+    background: rgba(200, 225, 226, 0.075);
+    color: var(--warm-white);
+  }
+
+  .header-download {
+    display: inline-flex;
+    min-height: 2.8rem;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.85rem;
+    background: var(--warm-white);
+    color: var(--ink-950);
+    font-size: 0.78rem;
+    font-weight: 760;
+    text-decoration: none;
+    transition: transform 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .header-download:hover {
+    background: var(--water-bright);
+    color: var(--ink-950);
+    transform: translateY(-1px);
+  }
+
+  .header-download:active {
+    transform: scale(0.98);
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  @media (max-width: 57rem) {
+    .site-header__inner {
+      grid-template-columns: auto 1fr;
+    }
+
+    .desktop-nav,
+    .header-download {
+      display: none;
+    }
+
+    .mobile-nav {
+      position: relative;
+      display: block;
+      justify-self: end;
+    }
+
+    .mobile-nav summary {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      background: rgba(200, 225, 226, 0.06);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .mobile-nav summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-nav__mark {
+      position: relative;
+      width: 0.95rem;
+      height: 0.7rem;
+    }
+
+    .mobile-nav__mark::before,
+    .mobile-nav__mark::after {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      content: "";
+      transition: transform 160ms ease-out, top 160ms ease-out;
+    }
+
+    .mobile-nav__mark::before {
+      top: 0.15rem;
+    }
+
+    .mobile-nav__mark::after {
+      top: 0.55rem;
+    }
+
+    .mobile-nav[open] .mobile-nav__mark::before {
+      top: 0.35rem;
+      transform: rotate(45deg);
+    }
+
+    .mobile-nav[open] .mobile-nav__mark::after {
+      top: 0.35rem;
+      transform: rotate(-45deg);
+    }
+
+    .mobile-nav nav {
+      position: absolute;
+      top: calc(100% + 0.7rem);
+      right: 0;
+      display: grid;
+      width: min(19rem, calc(100vw - 2.5rem));
+      overflow: hidden;
+      padding: 0.55rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 1rem;
+      background: rgba(16, 24, 26, 0.96);
+      box-shadow: var(--shadow-deep);
+      backdrop-filter: blur(1.5rem);
+      transform-origin: top right;
+      animation: menu-arrive 160ms ease-out both;
+    }
+
+    .mobile-nav nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.8rem;
+      border-radius: 0.65rem;
+      color: var(--warm-white-muted);
+      font-size: 0.9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .mobile-nav nav a:hover,
+    .mobile-nav nav a[aria-current="page"] {
+      background: rgba(200, 225, 226, 0.08);
+      color: var(--warm-white);
+    }
+  }
+
+  @keyframes menu-arrive {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(-0.35rem);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .site-header {
+      padding-top: 0.45rem;
+    }
+
+    .site-header__inner {
+      min-height: 3.8rem;
+      border-radius: 1rem;
+    }
+
+    .brand__text small {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .site-header__inner,
+    .mobile-nav nav {
+      background: var(--ink-950);
+      backdrop-filter: none;
+    }
+  }
+</style>

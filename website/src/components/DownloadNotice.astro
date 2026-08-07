@@ -1,0 +1,84 @@
+---
+import { appMeta } from "../data/app";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<aside class:list={["download-notice", "glass-panel", compact && "download-notice--compact"]} aria-labelledby="download-notice-title">
+  <div class="download-notice__mark" aria-hidden="true">!</div>
+  <div>
+    <p class="eyebrow">首次打开前请留意</p>
+    <h2 id="download-notice-title">当前公开版未经 Apple 公证</h2>
+    <p>
+      v{appMeta.version} 使用本地 ad-hoc 签名。macOS 可能提示无法验证开发者；这不等同于系统已经检测到病毒，但你应只使用本项目 GitHub Releases 提供的版本。
+    </p>
+    {!compact && (
+      <p class="download-notice__stop">
+        如果系统明确提示“将损坏你的电脑”或“检测到恶意软件”，请停止打开并前往项目反馈。
+      </p>
+    )}
+  </div>
+</aside>
+
+<style>
+  .download-notice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.15rem;
+    padding: clamp(1.3rem, 3vw, 2rem);
+    border-color: rgba(255, 189, 114, 0.26);
+    background: rgba(54, 42, 29, 0.48);
+  }
+
+  .download-notice__mark {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid rgba(255, 189, 114, 0.34);
+    border-radius: 50%;
+    background: rgba(255, 189, 114, 0.1);
+    color: var(--warning);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .download-notice .eyebrow {
+    margin-bottom: 0.45rem;
+    color: var(--warning);
+  }
+
+  .download-notice h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .download-notice p:not(.eyebrow) {
+    margin: 0.7rem 0 0;
+    color: #d0c6b8;
+    font-size: 0.92rem;
+    line-height: 1.72;
+  }
+
+  .download-notice .download-notice__stop {
+    color: #ffd1c9;
+    font-weight: 650;
+  }
+
+  .download-notice--compact h2 {
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 34rem) {
+    .download-notice {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

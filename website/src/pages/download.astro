@@ -1,0 +1,513 @@
+---
+import ButtonLink from "../components/ButtonLink.astro";
+import DownloadNotice from "../components/DownloadNotice.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { appMeta } from "../data/app";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const description = `下载喝水提醒 v${appMeta.version}，查看 Apple 芯片 Mac 的系统要求、安装步骤和首次打开说明。`;
+const downloadSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: appMeta.name,
+  softwareVersion: appMeta.version,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: `macOS ${appMeta.minMacOS}+`,
+  processorRequirements: "Apple Silicon (arm64)",
+  downloadUrl: appMeta.releaseUrl,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" }
+};
+---
+
+<BaseLayout title="下载与安装" description={description} schema={downloadSchema}>
+  <PageIntro
+    eyebrow="Download / Install"
+    title="下载前，先确认这台 Mac 能运行。"
+    description="当前公开版只支持 Apple 芯片和 macOS 13 或更高版本。下载入口固定指向 GitHub Releases 最新版页面。"
+  >
+    <ul class="tag-list" aria-label="下载版本信息">
+      <li class="tag">v{appMeta.version}</li>
+      <li class="tag">Build {appMeta.build}</li>
+      <li class="tag">{appMeta.architecture}</li>
+      <li class="tag">{appMeta.packageSizeLabel}</li>
+    </ul>
+  </PageIntro>
+
+  <section class="section section--tight download-overview" aria-labelledby="download-overview-title">
+    <div class="container download-card glass-panel">
+      <div class="download-card__icon">
+        <img src="/app-icon.svg" width="152" height="152" alt="喝水提醒 App 图标" />
+      </div>
+      <div class="download-card__copy">
+        <p class="eyebrow">Current release</p>
+        <h2 id="download-overview-title">喝水提醒 v{appMeta.version}</h2>
+        <p>{appMeta.description}</p>
+        <dl>
+          <div><dt>系统</dt><dd>macOS {appMeta.minMacOS}+</dd></div>
+          <div><dt>芯片</dt><dd>{appMeta.architectureLabel} / {appMeta.architecture}</dd></div>
+          <div><dt>签名</dt><dd>{appMeta.signing}</dd></div>
+          <div><dt>公证</dt><dd>{appMeta.notarization}</dd></div>
+        </dl>
+      </div>
+      <div class="download-card__action">
+        <ButtonLink href={appMeta.releaseUrl} label="前往 GitHub Releases" />
+        <p>进入发布页后下载名称包含 <code>macOS-arm64.zip</code> 的压缩包。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section install-section" aria-labelledby="install-title">
+    <div class="container">
+      <header class="section-header">
+        <div>
+          <p class="eyebrow">正常安装</p>
+          <h2 id="install-title" class="section-title">四步完成安装。</h2>
+        </div>
+        <p class="section-copy">先完成下载和解压，再启动 App。第一次运行时，系统会询问是否允许通知；v1.3.0 默认同时显示菜单栏与程序坞图标。</p>
+      </header>
+
+      <ol class="install-steps">
+        <li>
+          <span class="install-steps__number">01</span>
+          <div class="install-steps__visual install-steps__visual--download" aria-hidden="true">
+            <i></i>
+          </div>
+          <h3>从 GitHub 下载</h3>
+          <p>在 Releases 最新版页面下载 Apple 芯片版 ZIP 压缩包。</p>
+        </li>
+        <li>
+          <span class="install-steps__number">02</span>
+          <div class="install-steps__visual install-steps__visual--archive" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
+          <h3>解压文件</h3>
+          <p>双击 ZIP，确认得到完整的“喝水提醒.app”。</p>
+        </li>
+        <li>
+          <span class="install-steps__number">03</span>
+          <div class="install-steps__visual install-steps__visual--apps" aria-hidden="true">
+            <span>A</span>
+          </div>
+          <h3>拖入应用程序</h3>
+          <p>把 App 拖进 Finder 的“应用程序”文件夹，再从那里启动。</p>
+        </li>
+        <li>
+          <span class="install-steps__number">04</span>
+          <div class="install-steps__visual install-steps__visual--bell" aria-hidden="true">
+            <i></i>
+          </div>
+          <h3>允许通知</h3>
+          <p>首次运行时允许系统通知，否则饮水和起身横幅无法出现。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="first-open" class="section first-open" aria-labelledby="first-open-title">
+    <div class="container">
+      <DownloadNotice />
+
+      <div class="first-open__grid">
+        <div class="first-open__copy">
+          <p class="eyebrow">Apple 无法验证时</p>
+          <h2 id="first-open-title" class="section-title">只对 GitHub 原始下载执行“仍要打开”。</h2>
+          <p class="section-copy">
+            第一次双击 App 后，如果系统显示“未打开‘喝水提醒’”，先点“完成”，再按下面步骤处理。成功确认一次后，通常不需要重复操作。
+          </p>
+        </div>
+
+        <ol class="security-steps">
+          <li>
+            <span>1</span>
+            <div><strong>打开系统设置</strong><p>进入“隐私与安全性”，向下滚动到“安全性”。</p></div>
+          </li>
+          <li>
+            <span>2</span>
+            <div><strong>找到被阻止提示</strong><p>找到“已阻止使用‘喝水提醒’”或意思相近的提示。</p></div>
+          </li>
+          <li>
+            <span>3</span>
+            <div><strong>选择“仍要打开”</strong><p>使用登录密码或 Touch ID 确认，警告再次出现时选择“打开”。</p></div>
+          </li>
+          <li>
+            <span>4</span>
+            <div><strong>找不到按钮时</strong><p>再双击一次 App，然后立即返回“隐私与安全性”检查；该入口通常只保留约一小时。</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section source-section" aria-labelledby="source-title">
+    <div class="narrow">
+      <p class="eyebrow">从源码构建</p>
+      <h2 id="source-title" class="section-title">想自己复核，可以在本机重新生成。</h2>
+      <p class="section-copy">
+        仓库采用 MIT License，构建只需要 Apple Command Line Tools，不需要安装完整 Xcode 或第三方运行时依赖。
+      </p>
+
+      <details class="source-details glass-panel">
+        <summary>
+          <span>查看构建命令</span>
+          <span aria-hidden="true">＋</span>
+        </summary>
+        <div class="source-details__body prose">
+          <p>克隆项目后，在 App 项目根目录执行：</p>
+          <pre><code>./build.sh
+./verify.sh</code></pre>
+          <p>生成结果位于 <code>dist/喝水提醒.app</code>。验证脚本会检查核心时间逻辑、签名、架构、依赖、包体大小、照片隔离和网络调用。</p>
+        </div>
+      </details>
+
+      <div class="button-row source-actions">
+        <ButtonLink href={appMeta.repositoryUrl} label="查看 GitHub 源码" variant="secondary" />
+        <ButtonLink href="/help/" label="阅读使用帮助" variant="secondary" external={false} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero .tag-list {
+    margin-top: 1.5rem;
+  }
+
+  .download-overview {
+    padding-top: 1rem;
+  }
+
+  .download-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(15rem, 0.55fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .download-card__icon img {
+    width: clamp(6rem, 11vw, 9.5rem);
+    border-radius: 2rem;
+    box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.35);
+  }
+
+  .download-card__copy h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .download-card__copy > p:not(.eyebrow) {
+    margin: 0.8rem 0 0;
+    color: var(--warm-white-muted);
+    font-size: 0.9rem;
+  }
+
+  .download-card dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    margin: 1.2rem 0 0;
+  }
+
+  .download-card dl div {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .download-card dt,
+  .download-card dd {
+    margin: 0;
+    font-size: 0.7rem;
+  }
+
+  .download-card dt {
+    color: #7f8d8a;
+  }
+
+  .download-card dd {
+    color: #d4d7d1;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  .download-card__action {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .download-card__action p {
+    margin: 0;
+    color: #87928f;
+    font-size: 0.7rem;
+    line-height: 1.55;
+  }
+
+  .download-card__action code {
+    color: #b6c7c5;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  .install-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .install-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .install-steps li {
+    position: relative;
+    min-height: 21rem;
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(200, 225, 226, 0.025);
+  }
+
+  .install-steps__number {
+    color: #73817e;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .install-steps__visual {
+    position: relative;
+    display: grid;
+    width: 6rem;
+    height: 6rem;
+    place-items: center;
+    margin-block: 2.4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 1.4rem;
+    background: rgba(104, 224, 231, 0.045);
+    color: var(--water-bright);
+  }
+
+  .install-steps__visual--download i {
+    width: 1.5rem;
+    height: 1.9rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translate(-0.25rem, -0.25rem);
+  }
+
+  .install-steps__visual--download::after {
+    position: absolute;
+    bottom: 1.2rem;
+    width: 2.5rem;
+    height: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .install-steps__visual--archive {
+    align-content: center;
+    gap: 0.25rem;
+  }
+
+  .install-steps__visual--archive i {
+    width: 2.5rem;
+    height: 0.34rem;
+    border-radius: 1rem;
+    background: currentColor;
+  }
+
+  .install-steps__visual--archive i:nth-child(2) {
+    width: 1.6rem;
+  }
+
+  .install-steps__visual--apps span {
+    font-family: "SF Pro Display", -apple-system, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 760;
+  }
+
+  .install-steps__visual--bell i {
+    width: 2rem;
+    height: 2.1rem;
+    border: 2px solid currentColor;
+    border-radius: 1rem 1rem 0.7rem 0.7rem;
+  }
+
+  .install-steps__visual--bell::after {
+    position: absolute;
+    bottom: 1.3rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+  }
+
+  .install-steps h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .install-steps p {
+    margin: 0.6rem 0 0;
+    color: #929d9a;
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+
+  .first-open {
+    scroll-margin-top: 6rem;
+    background: rgba(255, 189, 114, 0.018);
+  }
+
+  .first-open__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(25rem, 1.2fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .first-open__copy .section-copy {
+    margin-top: 1.3rem;
+  }
+
+  .security-steps {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .security-steps li {
+    display: grid;
+    grid-template-columns: 2.8rem 1fr;
+    gap: 1rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .security-steps > li > span {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border: 1px solid rgba(255, 189, 114, 0.35);
+    border-radius: 50%;
+    color: var(--warning);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.72rem;
+  }
+
+  .security-steps strong {
+    font-size: 0.96rem;
+  }
+
+  .security-steps p {
+    margin: 0.35rem 0 0;
+    color: #9ca6a3;
+    font-size: 0.83rem;
+    line-height: 1.65;
+  }
+
+  .source-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .source-section .section-copy {
+    margin-top: 1.25rem;
+  }
+
+  .source-details {
+    margin-top: 2.2rem;
+    overflow: hidden;
+  }
+
+  .source-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+  }
+
+  .source-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .source-details[open] summary span:last-child {
+    transform: rotate(45deg);
+  }
+
+  .source-details__body {
+    padding: 0 1.25rem 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .source-details pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    background: var(--ink-950);
+  }
+
+  .source-details pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .source-actions {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 61rem) {
+    .download-card {
+      grid-template-columns: auto 1fr;
+    }
+
+    .download-card__action {
+      grid-column: 1 / -1;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+    }
+
+    .install-steps {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .install-steps li {
+      min-height: 19rem;
+    }
+
+    .first-open__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .download-card,
+    .install-steps {
+      grid-template-columns: 1fr;
+    }
+
+    .download-card__action {
+      grid-column: auto;
+      grid-template-columns: 1fr;
+    }
+
+    .install-steps li {
+      min-height: auto;
+    }
+
+    .install-steps__visual {
+      margin-block: 1.5rem;
+    }
+  }
+</style>

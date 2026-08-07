@@ -1,0 +1,93 @@
+---
+import ButtonLink from "../components/ButtonLink.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="页面未找到" description="这个页面不存在，返回喝水提醒首页、下载页或使用帮助。" robots="noindex,nofollow">
+  <section class="not-found">
+    <div class="container not-found__grid">
+      <div class="not-found__code" aria-hidden="true">
+        <span>4</span>
+        <div class="not-found__glass"><i></i></div>
+        <span>4</span>
+      </div>
+      <div class="not-found__copy">
+        <p class="eyebrow">Page not found</p>
+        <h1 class="page-title">这里没有提醒，也没有页面。</h1>
+        <p class="lede">地址可能已经改变，或者输入时少了一个字符。可以从下面三个入口继续。</p>
+        <div class="button-row">
+          <ButtonLink href="/" label="返回首页" external={false} />
+          <ButtonLink href="/download/" label="前往下载" variant="secondary" external={false} />
+          <ButtonLink href="/help/" label="查看帮助" variant="secondary" external={false} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    min-height: 80vh;
+    align-items: center;
+    padding-block: 8rem 5rem;
+  }
+
+  .not-found__grid {
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: center;
+  }
+
+  .not-found__code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: rgba(243, 240, 232, 0.8);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: clamp(5rem, 13vw, 9rem);
+    font-weight: 420;
+    letter-spacing: -0.1em;
+  }
+
+  .not-found__glass {
+    position: relative;
+    width: clamp(4rem, 10vw, 6.8rem);
+    height: clamp(7rem, 17vw, 11rem);
+    overflow: hidden;
+    border: 0.4rem solid rgba(200, 225, 226, 0.38);
+    border-radius: 1.8rem 1.8rem 2.3rem 2.3rem;
+    background: rgba(200, 225, 226, 0.06);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.32);
+  }
+
+  .not-found__glass i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 36%;
+    background: linear-gradient(var(--water), var(--water-deep));
+  }
+
+  .not-found__copy .lede {
+    max-width: 34rem;
+    margin-top: 1.4rem;
+  }
+
+  .not-found__copy .button-row {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 52rem) {
+    .not-found__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .not-found__code {
+      justify-content: flex-start;
+    }
+  }
+</style>
