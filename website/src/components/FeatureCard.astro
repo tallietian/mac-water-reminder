@@ -1,0 +1,149 @@
+---
+interface Props {
+  kind: "water" | "eye" | "move";
+  title: string;
+  description: string;
+  value: string;
+  label: string;
+}
+
+const { kind, title, description, value, label } = Astro.props;
+---
+
+<article class="feature-card glass-panel">
+  <div class="feature-card__icon" aria-hidden="true">
+    {kind === "water" && (
+      <svg viewBox="0 0 32 32">
+        <path d="M16 3.8C12.8 8.4 8.5 13.2 8.5 18.6a7.5 7.5 0 0 0 15 0C23.5 13.2 19.2 8.4 16 3.8Z" />
+        <path d="M12.1 20.1c.5 2 1.9 3.2 4 3.5" />
+      </svg>
+    )}
+    {kind === "eye" && (
+      <svg viewBox="0 0 32 32">
+        <path d="M3.8 16s4.7-7 12.2-7 12.2 7 12.2 7-4.7 7-12.2 7S3.8 16 3.8 16Z" />
+        <circle cx="16" cy="16" r="3.5" />
+      </svg>
+    )}
+    {kind === "move" && (
+      <svg viewBox="0 0 32 32">
+        <circle cx="18" cy="6.5" r="2.7" />
+        <path d="m16.3 11.1-3.8 5.3 4.1 3.2-2.3 7.2M16 12l5 2.8 3.6-.9M16.5 19.6l5.2 2.2 2.1 5" />
+      </svg>
+    )}
+  </div>
+
+  <div class="feature-card__copy">
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+
+  <div class="feature-card__metric">
+    <strong>{value}</strong>
+    <span>{label}</span>
+  </div>
+</article>
+
+<style>
+  .feature-card {
+    position: relative;
+    display: grid;
+    min-height: 25rem;
+    padding: 1.35rem;
+    overflow: hidden;
+    grid-template-rows: auto 1fr auto;
+    transition: border-color 180ms ease-out, transform 180ms ease-out;
+  }
+
+  .feature-card::after {
+    position: absolute;
+    right: -3rem;
+    bottom: -4.5rem;
+    width: 11rem;
+    height: 11rem;
+    border: 1px solid rgba(104, 224, 231, 0.14);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2.1rem rgba(104, 224, 231, 0.025), 0 0 0 4.2rem rgba(104, 224, 231, 0.015);
+    content: "";
+  }
+
+  .feature-card:hover {
+    border-color: rgba(104, 224, 231, 0.28);
+    transform: translateY(-0.25rem);
+  }
+
+  .feature-card__icon {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.9rem;
+    background: rgba(104, 224, 231, 0.055);
+    color: var(--water-bright);
+  }
+
+  .feature-card__icon svg {
+    width: 1.55rem;
+    height: 1.55rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+
+  .feature-card__copy {
+    align-self: end;
+    padding-block: 3rem 2.3rem;
+  }
+
+  .feature-card h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .feature-card p {
+    margin: 0.8rem 0 0;
+    color: var(--warm-white-muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .feature-card__metric {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .feature-card__metric strong {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, monospace;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    font-weight: 560;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .feature-card__metric span {
+    color: #879390;
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 54rem) {
+    .feature-card {
+      min-height: 21rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feature-card:hover {
+      transform: none;
+    }
+  }
+</style>

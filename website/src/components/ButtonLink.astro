@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  variant?: "primary" | "secondary";
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  label,
+  variant = "primary",
+  external = href.startsWith("http"),
+  class: className = ""
+} = Astro.props;
+---
+
+<a class:list={["button", `button--${variant}`, className]} href={href}>
+  <span>{label}</span>
+  <span class="button__icon" aria-hidden="true">{external ? "↗" : "→"}</span>
+</a>

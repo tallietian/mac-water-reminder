@@ -3,6 +3,12 @@ build/
 dist/
 DerivedData/
 *.xcuserstate
+.wrangler/
+
+website/node_modules/
+website/.astro/
+website/dist/
+website/.seo-cache/
 
 # 本地界面检查工具，不属于成品构建
 Tools/WRWindowInspector.m

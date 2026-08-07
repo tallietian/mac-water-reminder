@@ -1,0 +1,126 @@
+---
+import { appMeta, windowsMeta } from "../data/app";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <img src="/app-icon.svg" width="48" height="48" alt="" />
+      <div>
+        <strong>{appMeta.name}</strong>
+        <p>把休息放回工作节奏里。</p>
+      </div>
+    </div>
+
+    <nav aria-label="页脚导航">
+      <a href="/download/">下载与安装</a>
+      <a href="/windows/">Windows 版</a>
+      <a href="/help/">使用帮助</a>
+      <a href="/privacy/">隐私说明</a>
+      <a href="/changelog/">更新记录</a>
+      <a href={appMeta.repositoryUrl}>GitHub 源码 ↗</a>
+    </nav>
+
+    <div class="site-footer__meta">
+      <span>macOS v{appMeta.version} · {appMeta.architecture}</span>
+      <span>Windows {windowsMeta.versionLabel} · {windowsMeta.architecture}</span>
+      <span>© {year} Tallie · {appMeta.license} License</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 3.5rem 2rem;
+    border-top: 1px solid var(--line);
+    background: rgba(5, 10, 12, 0.32);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .site-footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .site-footer__brand img {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+  }
+
+  .site-footer__brand strong {
+    font-size: 0.96rem;
+  }
+
+  .site-footer__brand p {
+    margin: 0.18rem 0 0;
+    color: #899492;
+    font-size: 0.78rem;
+  }
+
+  .site-footer nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1rem;
+  }
+
+  .site-footer nav a {
+    color: #abb4b2;
+    font-size: 0.78rem;
+    font-weight: 620;
+    text-decoration: none;
+  }
+
+  .site-footer nav a:hover {
+    color: var(--water-bright);
+  }
+
+  .site-footer__meta {
+    display: grid;
+    gap: 0.42rem;
+    color: #788482;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.67rem;
+    letter-spacing: 0.025em;
+    text-align: right;
+  }
+
+  @media (max-width: 48rem) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer__meta {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, minmax(0, auto));
+      justify-content: space-between;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .site-footer nav {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer__meta {
+      grid-column: auto;
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

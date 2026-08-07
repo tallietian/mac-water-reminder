@@ -1,0 +1,358 @@
+---
+const stages = [
+  {
+    className: "progress-stage--start",
+    step: "01",
+    title: "尚未记录",
+    detail: "空瓶等待今天第一杯水",
+    src: "/screenshots/menu-bar-progress-start.png",
+    width: 96,
+    height: 88,
+    alt: "macOS 菜单栏中的空水瓶图标，表示当天尚未记录饮水",
+  },
+  {
+    className: "progress-stage--growing",
+    step: "02",
+    title: "补水进行中",
+    detail: "记录越多，瓶内水位越高",
+    src: "/screenshots/menu-bar-progress-growing.png",
+    width: 114,
+    height: 78,
+    alt: "macOS 菜单栏中部分填充的水瓶图标，表示当天饮水进度正在上升",
+  },
+  {
+    className: "progress-stage--complete",
+    step: "03",
+    title: "今日达标",
+    detail: "水瓶填满，并出现完成勾",
+    src: "/screenshots/menu-bar-progress-complete.png",
+    width: 84,
+    height: 100,
+    alt: "macOS 菜单栏中填满并带完成勾的水瓶图标，表示当天饮水目标已经完成",
+  },
+];
+---
+
+<section class="section menu-progress-section" aria-labelledby="menu-progress-title">
+  <div class="container menu-progress">
+    <div class="menu-progress__copy">
+      <p class="eyebrow">菜单栏也是进度条</p>
+      <h2 id="menu-progress-title" class="section-title">不打开面板，也知道今天喝到哪里。</h2>
+      <p class="menu-progress__description">
+        每次记录饮水后，菜单栏水瓶会按“今日已记录 ÷ 每日目标”从下往上填充；撤销记录时水位同步回退。达到目标后，瓶身填满并出现勾。
+      </p>
+
+      <dl class="menu-progress__facts">
+        <div>
+          <dt>即时更新</dt>
+          <dd>记录、撤销或修改每日目标后立即变化</dd>
+        </div>
+        <div>
+          <dt>悬停查看</dt>
+          <dd>精确饮水量，以及护眼与起身完成次数</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="menu-progress__visual">
+      <div class="menu-progress__bar" aria-hidden="true">
+        <span>MENU BAR</span>
+        <i></i>
+        <span>WATER STATUS · LIVE</span>
+      </div>
+
+      <ol class="menu-progress__stages" aria-label="菜单栏水瓶图标的三个饮水进度状态">
+        {
+          stages.map((stage) => (
+            <li class:list={["progress-stage", stage.className]}>
+              <figure>
+                <div class="progress-stage__window">
+                  <img
+                    src={stage.src}
+                    width={stage.width}
+                    height={stage.height}
+                    loading="lazy"
+                    decoding="async"
+                    alt={stage.alt}
+                  />
+                </div>
+                <figcaption>
+                  <span>{stage.step}</span>
+                  <div>
+                    <strong>{stage.title}</strong>
+                    <small>{stage.detail}</small>
+                  </div>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="menu-progress__formula" aria-label="图标水位等于今日已记录饮水量除以每日目标">
+        <span>今日已记录</span>
+        <b>÷</b>
+        <span>每日目标</span>
+        <i>=</i>
+        <strong>图标水位</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .menu-progress-section {
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 76% 48%, rgba(104, 224, 231, 0.065), transparent 27rem),
+      rgba(200, 225, 226, 0.018);
+  }
+
+  .menu-progress {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(34rem, 1.22fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: center;
+  }
+
+  .menu-progress__description {
+    max-width: 39rem;
+    margin: 1.5rem 0 0;
+    color: var(--warm-white-muted);
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
+    line-height: 1.82;
+  }
+
+  .menu-progress__facts {
+    display: grid;
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .menu-progress__facts div {
+    display: grid;
+    grid-template-columns: 5.7rem 1fr;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu-progress__facts dt {
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .menu-progress__facts dd {
+    margin: 0;
+    color: #9ca7a4;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .menu-progress__visual {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: clamp(1.3rem, 2.5vw, 2rem);
+    background:
+      linear-gradient(180deg, rgba(200, 225, 226, 0.055), transparent 38%),
+      rgba(11, 19, 21, 0.88);
+    box-shadow: var(--shadow-deep);
+  }
+
+  .menu-progress__visual::after {
+    position: absolute;
+    right: -4rem;
+    bottom: -7rem;
+    width: 17rem;
+    height: 17rem;
+    border: 1px solid rgba(104, 224, 231, 0.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3.5rem rgba(104, 224, 231, 0.018), 0 0 0 7rem rgba(104, 224, 231, 0.01);
+    content: "";
+    pointer-events: none;
+  }
+
+  .menu-progress__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.72rem 1rem;
+    border-bottom: 1px solid var(--line);
+    color: #7f8e8b;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+  }
+
+  .menu-progress__bar i {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, rgba(104, 224, 231, 0.5), rgba(104, 224, 231, 0.06));
+  }
+
+  .menu-progress__stages {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .progress-stage {
+    --level: 12%;
+    min-width: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .progress-stage--growing {
+    --level: 54%;
+  }
+
+  .progress-stage--complete {
+    --level: 100%;
+    border-right: 0;
+  }
+
+  .progress-stage figure {
+    margin: 0;
+  }
+
+  .progress-stage__window {
+    position: relative;
+    display: grid;
+    min-height: clamp(8rem, 14vw, 10.8rem);
+    overflow: hidden;
+    place-items: center;
+    background:
+      linear-gradient(180deg, rgba(5, 10, 12, 0.08), rgba(5, 10, 12, 0.48)),
+      #101719;
+  }
+
+  .progress-stage__window::before {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: var(--level);
+    background: linear-gradient(180deg, rgba(104, 224, 231, 0.02), rgba(104, 224, 231, 0.16));
+    box-shadow: 0 -1px rgba(154, 244, 241, 0.28), 0 -0.8rem 2.4rem rgba(104, 224, 231, 0.08);
+    content: "";
+  }
+
+  .progress-stage img {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: clamp(4.8rem, 8vw, 6.3rem);
+    max-width: 82%;
+    object-fit: contain;
+    filter: drop-shadow(0 0.8rem 1.4rem rgba(0, 0, 0, 0.36));
+    transition: transform 220ms ease-out;
+  }
+
+  .progress-stage figcaption {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.7rem;
+    min-height: 6.7rem;
+    padding: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .progress-stage figcaption > span {
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  .progress-stage figcaption div {
+    display: grid;
+    align-content: start;
+    gap: 0.28rem;
+  }
+
+  .progress-stage figcaption strong {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  .progress-stage figcaption small {
+    color: #879491;
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+
+  .menu-progress__formula {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 1rem;
+    border-top: 1px solid var(--line);
+    color: #899592;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.68rem;
+  }
+
+  .menu-progress__formula b,
+  .menu-progress__formula i {
+    color: #65716f;
+    font-style: normal;
+  }
+
+  .menu-progress__formula strong {
+    color: var(--water-bright);
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .progress-stage:hover img {
+      transform: translateY(-0.18rem) scale(1.04);
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .menu-progress {
+      grid-template-columns: 1fr;
+    }
+
+    .menu-progress__copy {
+      max-width: 44rem;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .menu-progress__stages {
+      grid-template-columns: 1fr;
+    }
+
+    .progress-stage {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .progress-stage--complete {
+      border-bottom: 0;
+    }
+
+    .progress-stage__window {
+      min-height: 8.5rem;
+    }
+
+    .progress-stage figcaption {
+      min-height: auto;
+    }
+  }
+</style>

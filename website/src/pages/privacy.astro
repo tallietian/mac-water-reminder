@@ -1,0 +1,381 @@
+---
+import ButtonLink from "../components/ButtonLink.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { appMeta } from "../data/app";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const description = "喝水提醒 App 与官网的隐私说明：无需账号、无联网功能、记录仅保存在当前 Mac，网站首版不使用统计和营销 Cookie。";
+---
+
+<BaseLayout title="隐私说明" description={description}>
+  <PageIntro
+    eyebrow="Privacy"
+    title="记录留在你的 Mac，不需要先交出个人资料。"
+    description="这是一款离线菜单栏工具。下面分别说明 App 会保存什么、不会读取什么，以及网站首版的边界。"
+  >
+    <p class="meta-line">本页更新于 2026-08-07 · 适用于 v{appMeta.version}</p>
+  </PageIntro>
+
+  <section class="section section--tight privacy-summary" aria-labelledby="summary-title">
+    <div class="container">
+      <h2 id="summary-title" class="visually-hidden">隐私摘要</h2>
+      <dl class="privacy-facts">
+        <div><dt>账号</dt><dd>不需要</dd></div>
+        <div><dt>联网功能</dt><dd>没有</dd></div>
+        <div><dt>数据位置</dt><dd>当前 Mac</dd></div>
+        <div><dt>记录保留</dt><dd>最近 {appMeta.localStorageDays} 天</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section privacy-app" aria-labelledby="app-privacy-title">
+    <div class="container privacy-grid">
+      <div class="privacy-grid__intro">
+        <p class="eyebrow">App 隐私</p>
+        <h2 id="app-privacy-title" class="section-title">只保存让提醒正常运行所需的本地状态。</h2>
+        <p class="section-copy">
+          App 使用 macOS 的 <code>NSUserDefaults</code> 保存设置和近期记录，不包含账号系统、远程数据库或上传逻辑。
+        </p>
+      </div>
+
+      <div class="data-flow glass-panel" aria-label="App 数据流">
+        <div class="data-flow__source">
+          <span>你在 App 中操作</span>
+          <strong>饮水记录 · 提醒设置 · 完成状态</strong>
+        </div>
+        <span class="data-flow__arrow" aria-hidden="true">↓</span>
+        <div class="data-flow__store">
+          <img src="/app-icon.svg" width="54" height="54" alt="" />
+          <div><span>只写入</span><strong>当前 Mac 的本地偏好存储</strong></div>
+        </div>
+        <span class="data-flow__stop">没有网络出口</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section data-details" aria-labelledby="details-title">
+    <div class="narrow prose">
+      <p class="eyebrow">具体边界</p>
+      <h2 id="details-title" class="section-title">保存什么，不碰什么。</h2>
+
+      <h3>App 会在本地保存</h3>
+      <ul>
+        <li>工作时段、护眼、起身、饮水和声音等设置。</li>
+        <li>今日饮水进度与休息提醒完成状态。</li>
+        <li>最近 {appMeta.localStorageDays} 个日历日的饮水和休息记录。</li>
+        <li>登录启动等由你主动选择的开关状态。</li>
+      </ul>
+
+      <h3>App 不会读取或上传</h3>
+      <ul>
+        <li>浏览器内容、浏览历史和已登录账号。</li>
+        <li>通讯录、聊天记录、邮件或日历。</li>
+        <li>桌面、文稿、照片或其他个人文件。</li>
+        <li>位置、麦克风、摄像头或生物识别数据。</li>
+      </ul>
+
+      <h3>系统通知</h3>
+      <p>
+        App 会请求 macOS 通知权限，用于显示饮水和起身横幅。权限由系统管理，你可以随时在“系统设置 → 通知 → 喝水提醒”中关闭。
+      </p>
+    </div>
+  </section>
+
+  <section class="section website-privacy" aria-labelledby="website-title">
+    <div class="container website-grid">
+      <div>
+        <p class="eyebrow">网站隐私</p>
+        <h2 id="website-title" class="section-title">首版网站不建立访客档案。</h2>
+      </div>
+      <div class="website-list">
+        <article>
+          <span aria-hidden="true">01</span>
+          <h3>没有统计脚本</h3>
+          <p>不接入 Google Analytics、广告像素、热力图或其他第三方行为分析工具。</p>
+        </article>
+        <article>
+          <span aria-hidden="true">02</span>
+          <h3>没有表单和账号</h3>
+          <p>网站不会收集姓名、邮箱或其他联系信息；反馈入口直接指向 GitHub。</p>
+        </article>
+        <article>
+          <span aria-hidden="true">03</span>
+          <h3>没有营销 Cookie</h3>
+          <p>网站本身不设置广告或营销 Cookie，也不嵌入第三方视频播放器。</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="narrow hosting-note glass-panel">
+      <strong>正式上线前会再次更新</strong>
+      <p>当前交付版本只在本地运行。确定托管服务后，本页会补充托管商为提供网页所必需的访问日志或网络处理说明。</p>
+    </div>
+  </section>
+
+  <section class="section scope-section" aria-labelledby="scope-title">
+    <div class="narrow scope-card">
+      <p class="eyebrow">使用范围</p>
+      <h2 id="scope-title" class="section-title">这是日常提醒工具，不是医疗器械。</h2>
+      <p class="section-copy">
+        App 不能诊断或治疗眼部、骨科、康复或其他健康问题，也不能替代专业检查。它只帮助你中断持续用眼和久坐。
+      </p>
+      <div class="button-row">
+        <ButtonLink href={appMeta.repositoryUrl} label="查看公开源码" variant="secondary" />
+        <ButtonLink href={appMeta.licenseUrl} label="查看 MIT License" variant="secondary" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    margin: -1px;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .privacy-summary {
+    padding-top: 1rem;
+  }
+
+  .privacy-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .privacy-facts div {
+    min-height: 8.5rem;
+    padding: 1rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .privacy-facts dt {
+    color: #81908c;
+    font-size: 0.7rem;
+  }
+
+  .privacy-facts dd {
+    margin: 2.1rem 0 0;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .privacy-app {
+    border-top: 1px solid var(--line);
+  }
+
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(25rem, 1.15fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: center;
+  }
+
+  .privacy-grid__intro .section-copy {
+    margin-top: 1.3rem;
+  }
+
+  .privacy-grid__intro code {
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.9em;
+  }
+
+  .data-flow {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: center;
+    padding: clamp(1.3rem, 4vw, 2.8rem);
+  }
+
+  .data-flow__source,
+  .data-flow__store {
+    width: 100%;
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: rgba(200, 225, 226, 0.035);
+  }
+
+  .data-flow__source {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .data-flow__source span,
+  .data-flow__store span {
+    color: #7f8d89;
+    font-size: 0.68rem;
+  }
+
+  .data-flow__source strong,
+  .data-flow__store strong {
+    font-size: 0.86rem;
+  }
+
+  .data-flow__arrow {
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  .data-flow__store {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .data-flow__store img {
+    width: 3.4rem;
+    border-radius: 0.9rem;
+  }
+
+  .data-flow__store div {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .data-flow__stop {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(104, 224, 231, 0.28);
+    border-radius: 999px;
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.68rem;
+  }
+
+  .data-details {
+    border-top: 1px solid var(--line);
+  }
+
+  .data-details .section-title {
+    max-width: 17ch;
+  }
+
+  .website-privacy {
+    background: rgba(200, 225, 226, 0.025);
+  }
+
+  .website-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(28rem, 1.25fr);
+    gap: clamp(3rem, 8vw, 8rem);
+  }
+
+  .website-list {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--line);
+  }
+
+  .website-list article {
+    padding: 1.3rem;
+    background: var(--ink-900);
+  }
+
+  .website-list article > span {
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.64rem;
+  }
+
+  .website-list h3 {
+    margin: 1.5rem 0 0;
+    font-size: 1rem;
+  }
+
+  .website-list p {
+    margin: 0.5rem 0 0;
+    color: #929d9a;
+    font-size: 0.8rem;
+  }
+
+  .hosting-note {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    margin-top: 3rem;
+    padding: 1.2rem 1.3rem;
+  }
+
+  .hosting-note strong {
+    color: var(--warning);
+    font-size: 0.8rem;
+  }
+
+  .hosting-note p {
+    margin: 0;
+    color: #949f9c;
+    font-size: 0.77rem;
+  }
+
+  .scope-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .scope-card {
+    text-align: center;
+  }
+
+  .scope-card .eyebrow {
+    justify-content: center;
+  }
+
+  .scope-card .section-title {
+    max-width: 18ch;
+    margin-inline: auto;
+  }
+
+  .scope-card .section-copy {
+    max-width: 41rem;
+    margin: 1.4rem auto 0;
+  }
+
+  .scope-card .button-row {
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 55rem) {
+    .privacy-facts {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .privacy-grid,
+    .website-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .privacy-facts {
+      grid-template-columns: 1fr;
+    }
+
+    .privacy-facts div {
+      min-height: 6.8rem;
+    }
+
+    .privacy-facts dd {
+      margin-top: 1.3rem;
+    }
+
+    .hosting-note {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

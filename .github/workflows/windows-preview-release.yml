@@ -1,0 +1,87 @@
+name: Publish Windows Preview
+
+on:
+  push:
+    tags:
+      - "windows-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-release:
+    name: Verify, build, and publish Windows x64
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Verify source and build self-contained app
+        shell: pwsh
+        run: ./windows/verify.ps1 -Runtime win-x64
+
+      - name: Package release files
+        id: package
+        shell: pwsh
+        run: |
+          $assetName = "WaterReminder-Windows-x64-preview.7.zip"
+          $checksumName = "$assetName.sha256"
+          $assetPath = Join-Path $PWD $assetName
+          $checksumPath = Join-Path $PWD $checksumName
+          $publishDir = Join-Path $PWD "windows/artifacts/win-x64"
+
+          Compress-Archive `
+            -Path (Join-Path $publishDir "WaterReminder.exe"), (Join-Path $publishDir "LICENSE.txt") `
+            -DestinationPath $assetPath `
+            -CompressionLevel Optimal `
+            -Force
+
+          $hash = (Get-FileHash $assetPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path $checksumPath -Value "$hash  $assetName" -Encoding ascii
+
+          "asset_name=$assetName" >> $env:GITHUB_OUTPUT
+          "checksum_name=$checksumName" >> $env:GITHUB_OUTPUT
+
+      - name: Keep packaged files with the workflow run
+        uses: actions/upload-artifact@v4
+        with:
+          name: WaterReminder-Windows-x64-preview.7
+          path: |
+            ${{ steps.package.outputs.asset_name }}
+            ${{ steps.package.outputs.checksum_name }}
+          if-no-files-found: error
+
+      - name: Create or update GitHub prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $asset = "${{ steps.package.outputs.asset_name }}"
+          $checksum = "${{ steps.package.outputs.checksum_name }}"
+          $notes = "windows/RELEASE_NOTES_v0.1.0-preview.7.md"
+
+          gh release view $tag *> $null
+          $releaseExists = $LASTEXITCODE -eq 0
+
+          if ($releaseExists) {
+            gh release upload $tag $asset $checksum --clobber
+            gh release edit $tag `
+              --title "喝水提醒 Windows v0.1.0-preview.7" `
+              --notes-file $notes `
+              --prerelease `
+              --latest=false
+          } else {
+            gh release create $tag $asset $checksum `
+              --verify-tag `
+              --title "喝水提醒 Windows v0.1.0-preview.7" `
+              --notes-file $notes `
+              --prerelease `
+              --latest=false
+          }

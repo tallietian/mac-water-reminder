@@ -1,0 +1,169 @@
+<Window x:Class="WaterReminder.WindowsApp.RestOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="540"
+        Height="204"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        FontFamily="Segoe UI, Microsoft YaHei UI"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+  <Window.Resources>
+    <Style x:Key="OverlayActionButton" TargetType="Button" BasedOn="{StaticResource PillButton}">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Padding" Value="14,7" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style x:Key="OverlayPrimaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Padding" Value="15,7" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style x:Key="OverlayDismissButton" TargetType="Button" BasedOn="{StaticResource OverlayActionButton}">
+      <Setter Property="Foreground" Value="#FFB9C6CF" />
+      <Setter Property="Background" Value="#18283D50" />
+      <Setter Property="BorderBrush" Value="#315D7488" />
+    </Style>
+    <Style x:Key="CountdownProgressStyle" TargetType="ProgressBar">
+      <Setter Property="Height" Value="5" />
+      <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+      <Setter Property="Background" Value="#FF41566A" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="SnapsToDevicePixels" Value="True" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Grid x:Name="PART_Track"
+                  Height="{TemplateBinding Height}"
+                  ClipToBounds="True">
+              <Border Background="{TemplateBinding Background}" CornerRadius="2" />
+              <Border x:Name="PART_Indicator"
+                      HorizontalAlignment="Left"
+                      Background="{TemplateBinding Foreground}"
+                      CornerRadius="2" />
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Border x:Name="CardBorder"
+          BorderBrush="#667B92A5"
+          BorderThickness="1"
+          CornerRadius="24"
+          ClipToBounds="True">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF0A1826" Offset="0" />
+        <GradientStop Color="#FF10263A" Offset="0.58" />
+        <GradientStop Color="#FF172235" Offset="1" />
+      </LinearGradientBrush>
+    </Border.Background>
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="26" ShadowDepth="7" Opacity="0.48" Color="#FF000000" />
+    </Border.Effect>
+    <Grid>
+      <Border x:Name="AccentRail"
+              Width="4"
+              Margin="0,18,0,18"
+              HorizontalAlignment="Left"
+              Background="{StaticResource CyanBrush}"
+              CornerRadius="0,3,3,0" />
+
+      <Grid Margin="22,14,22,14">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="44" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Border x:Name="SymbolBadge"
+                Width="44"
+                Height="44"
+                Background="#2258DDE8"
+                BorderBrush="#3658DDE8"
+                BorderThickness="1"
+                CornerRadius="14">
+          <TextBlock x:Name="SymbolText"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     FontSize="20"
+                     FontWeight="Bold"
+                     Foreground="#FF58DDE8" />
+        </Border>
+        <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+          <TextBlock x:Name="ModeLabelText"
+                     FontFamily="Segoe UI Semibold, Microsoft YaHei UI"
+                     FontSize="10"
+                     FontWeight="SemiBold"
+                     Foreground="#FF58DDE8"
+                     Text="健康提醒" />
+          <TextBlock x:Name="TitleText"
+                     Margin="0,2,0,0"
+                     FontSize="20"
+                     FontWeight="Bold"
+                     Foreground="#FFF6F0E7"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <Border x:Name="CountdownBadge"
+                Grid.Column="2"
+                Padding="11,6"
+                VerticalAlignment="Center"
+                Background="#1F58DDE8"
+                BorderBrush="#4858DDE8"
+                BorderThickness="1"
+                CornerRadius="12">
+          <TextBlock x:Name="CountdownText"
+                     FontFamily="Segoe UI Semibold"
+                     FontSize="16"
+                     FontWeight="Bold"
+                     Foreground="#FF58DDE8" />
+        </Border>
+      </Grid>
+
+      <TextBlock x:Name="DetailText"
+                 Grid.Row="1"
+                 Margin="56,8,0,0"
+                 FontSize="14"
+                 FontWeight="SemiBold"
+                 Foreground="#FFB4BEC8"
+                 LineHeight="20"
+                 TextWrapping="Wrap" />
+
+      <ProgressBar x:Name="CountdownProgress"
+                   Grid.Row="2"
+                   Margin="56,10,0,0"
+                   Maximum="60"
+                   Value="60"
+                   Style="{StaticResource CountdownProgressStyle}" />
+
+      <Grid Grid.Row="3" Margin="56,10,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Button x:Name="PrimaryButton" Grid.Column="1" Style="{StaticResource OverlayPrimaryButton}" Margin="0,0,8,0" Click="PrimaryButton_Click" />
+        <Button x:Name="SecondaryButton" Grid.Column="2" Style="{StaticResource OverlayActionButton}" Margin="0,0,8,0" Click="SecondaryButton_Click" />
+        <Button x:Name="DismissButton" Grid.Column="3" Style="{StaticResource OverlayDismissButton}" Click="DismissButton_Click" />
+      </Grid>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

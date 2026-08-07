@@ -1,0 +1,605 @@
+---
+import AppShowcase from "../components/AppShowcase.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import DownloadNotice from "../components/DownloadNotice.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import MenuBarProgress from "../components/MenuBarProgress.astro";
+import WaterGauge from "../components/WaterGauge.astro";
+import { appMeta, siteName } from "../data/app";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const description =
+  "喝水提醒是一款面向久坐办公者的 macOS 菜单栏工具，提醒你定时起身走动、让眼睛离开屏幕并规律补水。";
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: appMeta.name,
+  description: appMeta.description,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: `macOS ${appMeta.minMacOS} 或更高版本`,
+  softwareVersion: appMeta.version,
+  processorRequirements: "Apple Silicon (arm64)",
+  downloadUrl: appMeta.releaseUrl,
+  sameAs: appMeta.repositoryUrl,
+  isAccessibleForFree: true,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "CNY"
+  },
+  featureList: ["久坐起身提醒", "护眼休息提醒", "饮水记录", "菜单栏饮水进度图标", "离线本地存储"]
+};
+---
+
+<BaseLayout title={siteName} description={description} schema={softwareSchema}>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">给所有长时间坐在电脑前的人 · v{appMeta.version}</p>
+        <h1 class="display-title">
+          <span class="display-title__warning">别再久坐。</span>
+          <span>起来走走，</span>
+          <span>看看远处，</span>
+          <span>也喝口水。</span>
+        </h1>
+        <p class="hero__lede">
+          长时间坐着、盯着屏幕、忘记补水，是忙起来最容易忽略的三件事。它会提醒你离开椅子舒展筋骨、让视线回到远处，并规律补水——别把眼睛、腰背和肾脏一直排在工作后面。
+        </p>
+
+        <div class="button-row hero__actions">
+          <ButtonLink href={appMeta.releaseUrl} label="前往 GitHub 下载最新版" />
+          <ButtonLink href="/download/#first-open" label="查看首次打开说明" variant="secondary" external={false} />
+        </div>
+
+        <ul class="tag-list" aria-label="兼容性与产品特点">
+          <li class="tag">macOS {appMeta.minMacOS}+</li>
+          <li class="tag">{appMeta.architectureLabel}</li>
+          <li class="tag">{appMeta.packageSizeLabel}</li>
+          <li class="tag">离线运行</li>
+        </ul>
+
+        <p class="hero__disclosure">
+          <span aria-hidden="true">◇</span>
+          当前公开版未经 Apple 公证，首次打开需要在“隐私与安全性”中确认。
+        </p>
+      </div>
+
+      <div class="hero__visual">
+        <WaterGauge current={850} goal={appMeta.reminders.dailyWaterGoalMl} />
+      </div>
+    </div>
+
+    <div class="hero__rail" aria-hidden="true">
+      <span>08:30</span>
+      <i></i>
+      <span>12:00</span>
+      <i></i>
+      <span>13:30</span>
+      <i></i>
+      <span>18:00</span>
+    </div>
+  </section>
+
+  <section class="section feature-section" aria-labelledby="feature-title">
+    <div class="container">
+      <header class="section-header">
+        <div>
+          <p class="eyebrow">三件事，不能总拖到下班</p>
+          <h2 id="feature-title" class="section-title">离开椅子。离开屏幕。拿起水杯。</h2>
+        </div>
+        <p class="section-copy">
+          不是靠更响的通知吓你，而是在合适的时刻把最容易被工作挤掉的三个动作带回来。起身与饮水进度会合并检查，减少重复打扰。
+        </p>
+      </header>
+
+      <div class="feature-grid">
+        <FeatureCard
+          kind="move"
+          title="起身走动"
+          description="连续坐满一小时，就提醒你离开椅子走动 5 分钟，舒展肩颈和腰背；也能稍后 10 分钟。"
+          value={`${appMeta.reminders.movementIntervalMinutes} min`}
+          label={`默认活动 ${appMeta.reminders.movementDurationMinutes} 分钟`}
+        />
+        <FeatureCard
+          kind="eye"
+          title="抬眼远望"
+          description="每 20 分钟把视线移到约 6 米外，完整眨眼并休息 50 秒，让眼睛暂时离开近距离屏幕。"
+          value={`${appMeta.reminders.eyeIntervalMinutes} min`}
+          label={`默认休息 ${appMeta.reminders.eyeRestSeconds} 秒`}
+        />
+        <FeatureCard
+          kind="water"
+          title="规律补水"
+          description="按工作时段检查饮水进度，50 到 1000 ml 可一键记录；菜单栏水瓶会随记录从下往上填充。"
+          value={`${appMeta.reminders.dailyWaterGoalMl} ml`}
+          label="默认每日目标"
+        />
+      </div>
+    </div>
+  </section>
+
+  <MenuBarProgress />
+
+  <section class="section rhythm-section" aria-labelledby="rhythm-title">
+    <div class="container rhythm-grid">
+      <div class="rhythm-copy">
+        <p class="eyebrow">默认工作日节奏</p>
+        <h2 id="rhythm-title" class="section-title">提醒你停一下，不让三件事继续拖。</h2>
+        <p class="section-copy">
+          护眼每 20 分钟、起身每 60 分钟，饮水按工作时段检查；午休期间暂停，Mac 从睡眠恢复后也不会补发旧提醒。所有时间都能调整。
+        </p>
+        <ButtonLink href="/help/#default-rhythm" label="查看完整默认设置" variant="secondary" external={false} />
+      </div>
+
+      <ol class="rhythm-track" aria-label="默认工作时段时间线">
+        <li>
+          <time>08:30</time>
+          <div>
+            <strong>上班先喝一杯水</strong>
+            <span>上午工作时段开始</span>
+          </div>
+        </li>
+        <li class="rhythm-track__repeat">
+          <time>+20</time>
+          <div>
+            <strong>让眼睛看向远处</strong>
+            <span>每 20 分钟，完整休息 50 秒</span>
+          </div>
+        </li>
+        <li>
+          <time>+60</time>
+          <div>
+            <strong>离开椅子，顺便检查饮水</strong>
+            <span>走动 5 分钟，减少同一时间重复提醒</span>
+          </div>
+        </li>
+        <li class="rhythm-track__pause">
+          <time>12:00</time>
+          <div>
+            <strong>午休暂停</strong>
+            <span>13:30 恢复，不补发旧提醒</span>
+          </div>
+        </li>
+        <li>
+          <time>18:00</time>
+          <div>
+            <strong>下班前最后一次饮水检查</strong>
+            <span>下午工作时段结束后保持安静</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section showcase-section" aria-labelledby="showcase-title">
+    <div class="container">
+      <header class="section-header">
+        <div>
+          <p class="eyebrow">实际使用演示</p>
+          <h2 id="showcase-title" class="section-title">提醒出现后，你可以马上行动。</h2>
+        </div>
+        <p class="section-copy">
+          主面板采用 macOS 原生 HUD 半透明材质，桌面背景会从面板下方隐约透出，数据与按钮仍保持清晰对比。今天、近 7 天、完整设置选项及提醒过程均来自实际运行。
+        </p>
+      </header>
+      <AppShowcase />
+    </div>
+  </section>
+
+  <section class="section proof-section" aria-labelledby="proof-title">
+    <div class="container proof-grid">
+      <div class="proof-intro">
+        <p class="eyebrow">安静提醒，不窥探工作</p>
+        <h2 id="proof-title" class="section-title">不注册，不上传，不追踪。</h2>
+        <p class="section-copy">
+          App 不读取浏览器、聊天记录或个人文件，也没有联网功能。饮水与休息记录留在当前 Mac；网站也不接分析脚本、广告或营销 Cookie。
+        </p>
+      </div>
+
+      <dl class="proof-list">
+        <div>
+          <dt>账号</dt>
+          <dd>不需要</dd>
+        </div>
+        <div>
+          <dt>联网功能</dt>
+          <dd>没有</dd>
+        </div>
+        <div>
+          <dt>本地记录</dt>
+          <dd>最近 {appMeta.localStorageDays} 天</dd>
+        </div>
+        <div>
+          <dt>许可证</dt>
+          <dd>{appMeta.license}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section final-cta" aria-labelledby="download-title">
+    <div class="container">
+      <DownloadNotice compact />
+      <div class="final-cta__panel">
+        <div>
+          <p class="eyebrow">v{appMeta.version} · Build {appMeta.build}</p>
+          <h2 id="download-title" class="section-title">别等身体先喊停。先把三个提醒放进菜单栏。</h2>
+        </div>
+        <div class="final-cta__actions">
+          <ButtonLink href={appMeta.releaseUrl} label="前往 GitHub Releases" />
+          <a href="/download/">先看安装与安全说明 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(62rem, 100svh);
+    padding-block: clamp(7.5rem, 13vw, 11rem) 5.5rem;
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    top: 5rem;
+    right: -20rem;
+    width: 48rem;
+    height: 48rem;
+    border: 1px solid rgba(104, 224, 231, 0.06);
+    border-radius: 50%;
+    box-shadow: 0 0 0 8rem rgba(104, 224, 231, 0.018), 0 0 0 16rem rgba(104, 224, 231, 0.01);
+    content: "";
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero .display-title {
+    max-width: 12ch;
+    font-size: clamp(3rem, 6.25vw, 5.9rem);
+  }
+
+  .hero .display-title span {
+    display: block;
+  }
+
+  .display-title__warning {
+    color: var(--warning);
+    text-shadow: 0 0 2.5rem rgba(255, 189, 114, 0.12);
+  }
+
+  .hero__lede {
+    max-width: 39rem;
+    margin: 1.7rem 0 0;
+    color: var(--warm-white-muted);
+    font-size: clamp(1.08rem, 1.6vw, 1.3rem);
+    line-height: 1.78;
+    text-wrap: pretty;
+  }
+
+  .hero__actions {
+    margin-top: 2rem;
+  }
+
+  .hero .tag-list {
+    margin-top: 1.65rem;
+  }
+
+  .hero__disclosure {
+    display: flex;
+    max-width: 34rem;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 1.25rem 0 0;
+    color: #a9aaa4;
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  .hero__disclosure span {
+    color: var(--warning);
+  }
+
+  .hero__visual {
+    position: relative;
+    align-self: center;
+  }
+
+  .hero__rail {
+    position: absolute;
+    right: max(1.25rem, calc((100vw - var(--container)) / 2));
+    bottom: 1.5rem;
+    left: max(1.25rem, calc((100vw - var(--container)) / 2));
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr auto 1fr auto;
+    align-items: center;
+    gap: 0.7rem;
+    color: #697674;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero__rail i {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(200, 225, 226, 0.08), rgba(104, 224, 231, 0.34), rgba(200, 225, 226, 0.08));
+  }
+
+  .feature-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .rhythm-section {
+    background: rgba(200, 225, 226, 0.025);
+  }
+
+  .rhythm-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(24rem, 1.12fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: start;
+  }
+
+  .rhythm-copy {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .rhythm-copy .section-copy {
+    margin-top: 1.4rem;
+  }
+
+  .rhythm-copy .button {
+    margin-top: 2rem;
+  }
+
+  .rhythm-track {
+    position: relative;
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rhythm-track::before {
+    position: absolute;
+    top: 1.7rem;
+    bottom: 1.7rem;
+    left: 3.1rem;
+    width: 1px;
+    background: linear-gradient(var(--water), rgba(104, 224, 231, 0.12));
+    content: "";
+  }
+
+  .rhythm-track li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.2rem 1fr;
+    min-height: 7.2rem;
+    align-items: start;
+    padding: 1.4rem 0 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rhythm-track li::before {
+    position: absolute;
+    top: 1.72rem;
+    left: 2.74rem;
+    width: 0.72rem;
+    height: 0.72rem;
+    border: 2px solid var(--ink-900);
+    border-radius: 50%;
+    background: var(--water);
+    box-shadow: 0 0 0 1px rgba(104, 224, 231, 0.45), 0 0 1.2rem rgba(104, 224, 231, 0.28);
+    content: "";
+  }
+
+  .rhythm-track time {
+    padding-top: 0.08rem;
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .rhythm-track div {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .rhythm-track strong {
+    font-size: 1rem;
+  }
+
+  .rhythm-track span {
+    color: #929e9b;
+    font-size: 0.84rem;
+  }
+
+  .rhythm-track__pause::before {
+    background: var(--warning) !important;
+    box-shadow: 0 0 0 1px rgba(255, 189, 114, 0.45), 0 0 1.2rem rgba(255, 189, 114, 0.22) !important;
+  }
+
+  .showcase-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .proof-section {
+    padding-top: 2rem;
+  }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(25rem, 1fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: end;
+    padding: clamp(2rem, 5vw, 4.3rem);
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background:
+      linear-gradient(130deg, rgba(104, 224, 231, 0.055), transparent 42%),
+      rgba(200, 225, 226, 0.025);
+  }
+
+  .proof-intro .section-copy {
+    margin-top: 1.3rem;
+  }
+
+  .proof-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .proof-list div {
+    display: grid;
+    gap: 0.6rem;
+    min-height: 8.3rem;
+    align-content: space-between;
+    padding: 1.15rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .proof-list dt {
+    color: #82908d;
+    font-size: 0.7rem;
+  }
+
+  .proof-list dd {
+    margin: 0;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
+
+  .final-cta {
+    padding-top: 2rem;
+  }
+
+  .final-cta__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+    align-items: end;
+    padding: clamp(3rem, 8vw, 7rem) clamp(0.2rem, 3vw, 2rem) 0;
+  }
+
+  .final-cta__panel .section-title {
+    max-width: 17ch;
+  }
+
+  .final-cta__actions {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .final-cta__actions > a:not(.button) {
+    color: #aeb8b6;
+    font-size: 0.82rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .final-cta__actions > a:not(.button):hover {
+    color: var(--water-bright);
+  }
+
+  @media (max-width: 58rem) {
+    .hero {
+      min-height: auto;
+      padding-bottom: 7rem;
+    }
+
+    .hero__grid,
+    .rhythm-grid,
+    .proof-grid,
+    .final-cta__panel {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__copy {
+      padding-top: 1rem;
+    }
+
+    .hero__visual {
+      margin-top: -1rem;
+    }
+
+    .feature-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .feature-grid > :last-child {
+      grid-column: 1 / -1;
+    }
+
+    .rhythm-copy {
+      position: static;
+    }
+
+    .proof-grid {
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .hero__rail {
+      gap: 0.38rem;
+      font-size: 0.55rem;
+    }
+
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-grid > :last-child {
+      grid-column: auto;
+    }
+
+    .rhythm-track li {
+      grid-template-columns: 5rem 1fr;
+    }
+
+    .rhythm-track::before {
+      left: 2.5rem;
+    }
+
+    .rhythm-track li::before {
+      left: 2.14rem;
+    }
+
+    .proof-grid {
+      padding: 1.4rem;
+      border-radius: 1.35rem;
+    }
+
+    .proof-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

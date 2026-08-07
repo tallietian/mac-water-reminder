@@ -1,0 +1,481 @@
+---
+import ButtonLink from "../components/ButtonLink.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { appMeta } from "../data/app";
+import { faqItems } from "../data/faq";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const description = "了解喝水提醒的菜单栏与程序坞操作、饮水记录、默认提醒节奏、通知权限、登录启动和常见问题。";
+---
+
+<BaseLayout title="使用帮助" description={description}>
+  <PageIntro
+    eyebrow="User guide"
+    title="打开一次，然后让它安静地提醒。"
+    description="主面板负责记录与查看，设置页负责工作时段和提醒频率。关闭窗口不会退出 App。"
+  >
+    <div class="button-row">
+      <ButtonLink href="#quick-start" label="从快速上手开始" variant="secondary" external={false} />
+      <ButtonLink href={appMeta.issuesUrl} label="到 GitHub 反馈问题" variant="secondary" />
+    </div>
+  </PageIntro>
+
+  <section id="quick-start" class="section section--tight quick-start" aria-labelledby="quick-start-title">
+    <div class="container">
+      <header class="section-header">
+        <div>
+          <p class="eyebrow">快速上手</p>
+          <h2 id="quick-start-title" class="section-title">菜单栏和程序坞都是入口。</h2>
+        </div>
+        <p class="section-copy">v1.3.0 默认显示程序坞图标，菜单栏水杯仍是快捷入口；可在设置中关闭程序坞图标。</p>
+      </header>
+
+      <div class="quick-grid">
+        <article class="quick-card glass-panel">
+          <span class="quick-card__gesture" aria-hidden="true">L</span>
+          <p class="eyebrow">左键点击</p>
+          <h3>打开健康提醒面板</h3>
+          <p>查看今日饮水进度、下一个重点提醒、快捷记录和最近七天完成情况。</p>
+        </article>
+        <article class="quick-card glass-panel">
+          <span class="quick-card__gesture" aria-hidden="true">R</span>
+          <p class="eyebrow">右键点击</p>
+          <h3>打开菜单或退出</h3>
+          <p>可以从菜单栏重新打开主面板，也可以从菜单栏或程序坞彻底退出 App。</p>
+        </article>
+        <article class="quick-card glass-panel">
+          <span class="quick-card__gesture" aria-hidden="true">＋</span>
+          <p class="eyebrow">快捷记录</p>
+          <h3>按容器容量添加饮水</h3>
+          <p>{appMeta.reminders.waterQuickAddsMl.map((amount) => `+${amount}`).join("、")} ml 都能直接记录。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="default-rhythm" class="section rhythm-help" aria-labelledby="default-rhythm-title">
+    <div class="container rhythm-help__grid">
+      <div class="rhythm-help__intro">
+        <p class="eyebrow">默认提醒</p>
+        <h2 id="default-rhythm-title" class="section-title">装好以后，默认这样运行。</h2>
+        <p class="section-copy">上午与下午工作时段、提醒间隔、持续时间、声音、程序坞图标和登录启动都可以在设置页修改。</p>
+      </div>
+
+      <dl class="settings-list">
+        <div>
+          <dt>工作时间</dt>
+          <dd>{appMeta.reminders.workMorning}<br />{appMeta.reminders.workAfternoon}</dd>
+        </div>
+        <div>
+          <dt>护眼</dt>
+          <dd>每 {appMeta.reminders.eyeIntervalMinutes} 分钟<br />休息 {appMeta.reminders.eyeRestSeconds} 秒</dd>
+        </div>
+        <div>
+          <dt>起身</dt>
+          <dd>每 {appMeta.reminders.movementIntervalMinutes} 分钟<br />活动 {appMeta.reminders.movementDurationMinutes} 分钟</dd>
+        </div>
+        <div>
+          <dt>稍后起身</dt>
+          <dd>{appMeta.reminders.movementSnoozeMinutes} 分钟后<br />再次提醒</dd>
+        </div>
+        <div>
+          <dt>饮水目标</dt>
+          <dd>{appMeta.reminders.dailyWaterGoalMl} ml<br />按工作进度检查</dd>
+        </div>
+        <div>
+          <dt>午休</dt>
+          <dd>12:00–13:30<br />暂停提醒</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section reminder-behavior" aria-labelledby="behavior-title">
+    <div class="container">
+      <header class="section-header">
+        <div>
+          <p class="eyebrow">提醒出现时</p>
+          <h2 id="behavior-title" class="section-title">你始终可以决定这一次怎么处理。</h2>
+        </div>
+        <p class="section-copy">提醒不会锁住屏幕或强抢正在输入的窗口。起身卡片提供三个清晰动作。</p>
+      </header>
+
+      <div class="behavior-grid">
+        <article>
+          <span aria-hidden="true">▶</span>
+          <h3>开始活动</h3>
+          <p>立即进入默认 {appMeta.reminders.movementDurationMinutes} 分钟活动倒计时。</p>
+        </article>
+        <article>
+          <span aria-hidden="true">↻</span>
+          <h3>稍后 {appMeta.reminders.movementSnoozeMinutes} 分钟</h3>
+          <p>先完成手头工作，到时间后再出现一次提醒。</p>
+        </article>
+        <article>
+          <span aria-hidden="true">×</span>
+          <h3>跳过</h3>
+          <p>只跳过这一次，不会关闭后续提醒。</p>
+        </article>
+      </div>
+
+      <div class="behavior-note glass-panel">
+        <strong>系统刚从睡眠恢复？</strong>
+        <p>App 不会连续补发睡眠期间错过的旧提醒。Mac 已经闲置一段时间时，也会自动跳过相应提示。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section permissions-section" aria-labelledby="permissions-title">
+    <div class="container permissions-grid">
+      <div>
+        <p class="eyebrow">权限与声音</p>
+        <h2 id="permissions-title" class="section-title">通知权限决定系统横幅能否出现。</h2>
+        <p class="section-copy">
+          第一次启动时请允许通知。如果曾经拒绝，可以进入“系统设置 → 通知 → 喝水提醒”重新开启。
+        </p>
+      </div>
+      <div class="permissions-list glass-panel">
+        <div><span>通知</span><strong>饮水与起身横幅</strong></div>
+        <div><span>提示音</span><strong>跟随 Mac 系统提醒音量</strong></div>
+        <div><span>程序坞</span><strong>默认显示，可在设置中关闭</strong></div>
+        <div><span>登录启动</span><strong>可在 App 设置中开关</strong></div>
+        <div><span>辅助权限</span><strong>不需要</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section" aria-labelledby="faq-title">
+    <div class="narrow">
+      <p class="eyebrow">常见问题</p>
+      <h2 id="faq-title" class="section-title">先排查这些情况。</h2>
+
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <details class="faq-item">
+            <summary>
+              <span>{item.question}</span>
+              <span aria-hidden="true">＋</span>
+            </summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="help-footer glass-panel">
+        <div>
+          <strong>问题仍然存在？</strong>
+          <p>反馈时请写明 macOS 版本、芯片类型、App 版本和你看到的完整提示。</p>
+        </div>
+        <ButtonLink href={appMeta.issuesUrl} label="前往 GitHub Issues" variant="secondary" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero .button-row {
+    margin-top: 1.5rem;
+  }
+
+  .quick-start {
+    scroll-margin-top: 6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .quick-card {
+    min-height: 20rem;
+    padding: 1.3rem;
+  }
+
+  .quick-card__gesture {
+    display: grid;
+    width: 3.7rem;
+    height: 3.7rem;
+    place-items: center;
+    margin-bottom: 4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--water-bright);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.85rem;
+  }
+
+  .quick-card h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+  }
+
+  .quick-card > p:last-child {
+    margin: 0.7rem 0 0;
+    color: #929d9a;
+    font-size: 0.82rem;
+    line-height: 1.68;
+  }
+
+  .rhythm-help {
+    background: rgba(200, 225, 226, 0.025);
+  }
+
+  .rhythm-help__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(27rem, 1.3fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: start;
+  }
+
+  .rhythm-help__intro .section-copy {
+    margin-top: 1.3rem;
+  }
+
+  .settings-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .settings-list div {
+    min-height: 9rem;
+    padding: 1.15rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .settings-list dt {
+    color: #84918e;
+    font-size: 0.7rem;
+  }
+
+  .settings-list dd {
+    margin: 2rem 0 0;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .reminder-behavior {
+    border-top: 1px solid var(--line);
+  }
+
+  .behavior-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--line);
+  }
+
+  .behavior-grid article {
+    min-height: 16rem;
+    padding: 1.4rem;
+    background: var(--ink-900);
+  }
+
+  .behavior-grid article > span {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    place-items: center;
+    margin-bottom: 4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.8rem;
+    color: var(--water-bright);
+  }
+
+  .behavior-grid h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .behavior-grid p {
+    margin: 0.65rem 0 0;
+    color: #929d9a;
+    font-size: 0.82rem;
+  }
+
+  .behavior-note {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+  }
+
+  .behavior-note strong {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .behavior-note p {
+    margin: 0;
+    color: #909b98;
+    font-size: 0.78rem;
+  }
+
+  .permissions-section {
+    background: rgba(104, 224, 231, 0.018);
+  }
+
+  .permissions-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(25rem, 1.1fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: center;
+  }
+
+  .permissions-grid .section-copy {
+    margin-top: 1.3rem;
+  }
+
+  .permissions-list {
+    overflow: hidden;
+  }
+
+  .permissions-list div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .permissions-list div:last-child {
+    border-bottom: 0;
+  }
+
+  .permissions-list span {
+    color: #81908c;
+    font-size: 0.72rem;
+  }
+
+  .permissions-list strong {
+    font-size: 0.84rem;
+    text-align: right;
+  }
+
+  .faq-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-list {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-item summary {
+    display: flex;
+    min-height: 4.9rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    font-weight: 680;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary span:last-child {
+    color: var(--water-bright);
+    font-size: 1.1rem;
+    transition: transform 160ms ease-out;
+  }
+
+  .faq-item[open] summary span:last-child {
+    transform: rotate(45deg);
+  }
+
+  .faq-item p {
+    max-width: 42rem;
+    margin: -0.4rem 0 1.5rem;
+    color: #9da7a4;
+    font-size: 0.88rem;
+    line-height: 1.75;
+  }
+
+  .help-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding: 1.3rem;
+  }
+
+  .help-footer strong {
+    font-size: 0.9rem;
+  }
+
+  .help-footer p {
+    margin: 0.3rem 0 0;
+    color: #899491;
+    font-size: 0.76rem;
+  }
+
+  @media (max-width: 56rem) {
+    .quick-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .quick-grid > :last-child {
+      grid-column: 1 / -1;
+    }
+
+    .rhythm-help__grid,
+    .permissions-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .quick-grid,
+    .behavior-grid,
+    .settings-list {
+      grid-template-columns: 1fr;
+    }
+
+    .quick-grid > :last-child {
+      grid-column: auto;
+    }
+
+    .quick-card {
+      min-height: 17rem;
+    }
+
+    .behavior-note,
+    .help-footer {
+      grid-template-columns: 1fr;
+      align-items: stretch;
+    }
+
+    .behavior-note {
+      display: grid;
+    }
+
+    .behavior-note strong {
+      white-space: normal;
+    }
+
+    .help-footer {
+      flex-direction: column;
+    }
+  }
+</style>

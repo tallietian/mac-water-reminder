@@ -1,0 +1,8 @@
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cs text eol=lf
+*.xaml text eol=lf
+*.csproj text eol=lf
+*.sln text eol=crlf
