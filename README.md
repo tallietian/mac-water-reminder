@@ -11,6 +11,45 @@
 - 支持浅色/深色系统环境，以及减少动态效果、减少透明度和提高对比度
 - Apple 芯片原生构建，App 包体约 1.5 MB
 
+## 使用截图
+
+以下均为 App 在 macOS 中的实际运行画面，截图内容未做界面合成。
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/today-progress.png" alt="今日饮水、护眼和起身进度" width="280"><br>
+      <sub>今日饮水与休息进度</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/weekly-progress.png" alt="最近七天饮水、护眼和起身完成情况" width="280"><br>
+      <sub>最近 7 天记录</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/settings.png" alt="提醒、提示音、程序坞和登录启动设置" width="280"><br>
+      <sub>提醒与系统设置</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/eye-break.png" alt="护眼休息倒计时浮层" width="500"><br>
+      <sub>护眼休息倒计时</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/stand-up.png" alt="起身活动提醒浮层" width="500"><br>
+      <sub>起身活动提醒</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/water-notification.png" alt="macOS 饮水通知" width="640"><br>
+  <sub>macOS 系统饮水通知</sub>
+</p>
+
 ## 下载与安装
 
 可以从 [GitHub Releases](https://github.com/tallietian/mac-water-reminder/releases/latest) 下载最新的 macOS Apple 芯片版压缩包。
